@@ -1,1 +1,111 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defaultBranch main 
+root@ubuntu:~$ git config --global core.editor "nano"
+root@ubuntu:~$ mkdir du-an-amend
+root@ubuntu:~$ cd du-an-amend
+root@ubuntu:~/du-an-amend$ git init
+Initialized empty Git repository in /root/du-an-amend/.git/
+root@ubuntu:~/du-an-amend$ echo "# Du an demo Amend" > README.md 
+root@ubuntu:~/du-an-amend$ git add README.md
+root@ubuntu:~/du-an-amend$ git commit -m"Initial commit"
+[main (root-commit) c6ae423] Initial commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+root@ubuntu:~/du-an-amend$ echo "Noi dung tinh nang dang phat trien" > feature.js
+root@ubuntu:~/du-an-amend$ echo "Ghi chu ca nhan khong can commit" > note.txt
+root@ubuntu:~/du-an-amend$ git add .
+root@ubuntu:~/du-an-amend$ git status 
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   feature.js
+        new file:   note.txt
 
+root@ubuntu:~/du-an-amend$ git restore --staged notes.txt
+error: pathspec 'notes.txt' did not match any file(s) known to git
+root@ubuntu:~/du-an-amend$ git restore --staged notes.txt
+error: pathspec 'notes.txt' did not match any file(s) known to git
+root@ubuntu:~/du-an-amend$ git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   feature.js
+        new file:   note.txt
+
+root@ubuntu:~/du-an-amend$ git commit -m "Them module feature.js"
+[main b2bad45] Them module feature.js
+ 2 files changed, 2 insertions(+)
+ create mode 100644 feature.js
+ create mode 100644 note.txt
+root@ubuntu:~/du-an-amend$ echo "// Cap nhat dong ma moi" >> feature.js
+root@ubuntu:~/du-an-amend$ git add feature.js
+root@ubuntu:~/du-an-amend$ git status -s
+M  feature.js
+root@ubuntu:~/du-an-amend$ git reset HEAD feature.js
+Unstaged changes after reset:
+M       feature.js
+root@ubuntu:~/du-an-amend$ git status -s
+ M feature.js
+root@ubuntu:~/du-an-amend$ cat feature.js
+Noi dung tinh nang dang phat trien
+// Cap nhat dong ma moi
+root@ubuntu:~/du-an-amend$ git add feature.js
+root@ubuntu:~/du-an-amend$ git commit -m"fix bug linh tinh"
+[main 20dc643] fix bug linh tinh
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/du-an-amend$ git log -1 --oneline
+20dc643 (HEAD -> main) fix bug linh tinh
+root@ubuntu:~/du-an-amend$ git commit --amend -m "fix logic kiem tra du lieu dau vao trong feature.js"
+[main ffa068c] fix logic kiem tra du lieu dau vao trong feature.js
+ Date: Thu Dec 17 16:00:51 2026 +0000
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/du-an-amend$ git log -1 --oneline
+ffa068c (HEAD -> main) fix logic kiem tra du lieu dau vao trong feature.js
+root@ubuntu:~/du-an-amend$ echo "Huong dan su dung tinh nang feature" > feature_guide.md
+root@ubuntu:~/du-an-amend$ git add feature_guide.md
+root@ubuntu:~/du-an-amend$ git commit --amend --no-edit
+[main d20e15d] fix logic kiem tra du lieu dau vao trong feature.js
+ Date: Thu Dec 17 16:00:51 2026 +0000
+ 2 files changed, 2 insertions(+)
+ create mode 100644 feature_guide.md
+root@ubuntu:~/du-an-amend$ git log -1 --stat
+commit d20e15d7a0540b231faae68e7f7668a841a24705 (HEAD -> main)
+Author: Nguyen Van A <nguyenvana@example.com>
+Date:   Thu Dec 17 16:00:51 2026 +0000
+
+    fix logic kiem tra du lieu dau vao trong feature.js
+
+ feature.js       | 1 +
+ feature_guide.md | 1 +
+ 2 files changed, 2 insertions(+)
+root@ubuntu:~/du-an-amend$ git commit --amend
+[main 06ba2d2] fix logic kiem tra du lieu dau vao trong feature.js Refactor feature.js va kem theo tai lieu huong dan
+ Date: Thu Dec 17 16:00:51 2026 +0000
+ 2 files changed, 2 insertions(+)
+ create mode 100644 feature_guide.md
+root@ubuntu:~/du-an-amend$ echo "File A" > a.txt 
+root@ubuntu:~/du-an-amend$ echo "File B" > b.txt
+root@ubuntu:~/du-an-amend$ echo "File C" > c.txt
+root@ubuntu:~/du-an-amend$ git add .
+root@ubuntu:~/du-an-amend$ git restore --staged b.txt
+root@ubuntu:~/du-an-amend$ git commit -m "Add a.txt and c.txt"
+[main 220e4b8] Add a.txt and c.txt
+ 2 files changed, 2 insertions(+)
+ create mode 100644 a.txt
+ create mode 100644 c.txt
+root@ubuntu:~/du-an-amend$ echo "Test SHA" > test.txt
+root@ubuntu:~/du-an-amend$ git add test.txt
+root@ubuntu:~/du-an-amend$ git commit -m "Commit ban dau"
+[main b7d731f] Commit ban dau
+ 1 file changed, 1 insertion(+)
+ create mode 100644 test.txt
+root@ubuntu:~/du-an-amend$ git log -1 --oneline
+b7d731f (HEAD -> main) Commit ban dau
+root@ubuntu:~/du-an-amend$ git commit --amend -m "Commit da duoc amend"
+[main c8cab96] Commit da duoc amend
+ Date: Thu Dec 17 16:11:43 2026 +0000
+ 1 file changed, 1 insertion(+)
+ create mode 100644 test.txt
+root@ubuntu:~/du-an-amend$ git log -1 --oneline
+c8cab96 (HEAD -> main) Commit da duoc amend
