@@ -1,0 +1,173 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defaultBranch main
+root@ubuntu:~$ mkdir thuc-hanh-reflog
+root@ubuntu:~$ cd thuc-hanh-reflog
+root@ubuntu:~/thuc-hanh-reflog$ git init
+Initialized empty Git repository in /root/thuc-hanh-reflog/.git/
+root@ubuntu:~/thuc-hanh-reflog$ echo "Phien ban 1" > file.txt
+root@ubuntu:~/thuc-hanh-reflog$ git add file.txt
+root@ubuntu:~/thuc-hanh-reflog$ git commit -m "Commit phien ban 1"
+[main (root-commit) 88d3cf2] Commit phien ban 1
+ 1 file changed, 1 insertion(+)
+ create mode 100644 file.txt
+root@ubuntu:~/thuc-hanh-reflog$ echo "Phien ban 2" >> file.txt
+root@ubuntu:~/thuc-hanh-reflog$ git commit -am "Commit phine ban 2"
+[main 292e0f3] Commit phine ban 2
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-reflog$ echo "Phien ban 3" >> file.txt
+root@ubuntu:~/thuc-hanh-reflog$ git commit -am "commit phien ban 3"
+[main cf5c179] commit phien ban 3
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-reflog$ git log --oneline
+cf5c179 (HEAD -> main) commit phien ban 3
+292e0f3 Commit phine ban 2
+88d3cf2 Commit phien ban 1
+root@ubuntu:~/thuc-hanh-reflog$ git reflog
+cf5c179 (HEAD -> main) HEAD@{0}: commit: commit phien ban 3
+292e0f3 HEAD@{1}: commit: Commit phine ban 2
+88d3cf2 HEAD@{2}: commit (initial): Commit phien ban 1
+root@ubuntu:~/thuc-hanh-reflog$ a1b2c3 HEAD@{0} commit: Commit phien ban 3
+a1b2c3: command not found
+root@ubuntu:~/thuc-hanh-reflog$ e4f5g6h HEAD@{1} commi: Commit phien ban 2
+e4f5g6h: command not found
+root@ubuntu:~/thuc-hanh-reflog$ i7j8k9l HEAD@{2}f commit: Commit phien ban 1
+i7j8k9l: command not found
+root@ubuntu:~/thuc-hanh-reflog$ git reset --hard HEAD~2
+HEAD is now at 88d3cf2 Commit phien ban 1
+root@ubuntu:~/thuc-hanh-reflog$ cat file.txt
+Phien ban 1
+root@ubuntu:~/thuc-hanh-reflog$ git log  --oneline
+88d3cf2 (HEAD -> main) Commit phien ban 1
+root@ubuntu:~/thuc-hanh-reflog$ git reflog
+88d3cf2 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~2
+cf5c179 HEAD@{1}: commit: commit phien ban 3
+292e0f3 HEAD@{2}: commit: Commit phine ban 2
+88d3cf2 (HEAD -> main) HEAD@{3}: commit (initial): Commit phien ban 1
+root@ubuntu:~/thuc-hanh-reflog$ git reset --hard HEAD@{1}
+HEAD is now at cf5c179 commit phien ban 3
+root@ubuntu:~/thuc-hanh-reflog$ cat file.txt
+Phien ban 1
+Phien ban 2
+Phien ban 3
+root@ubuntu:~/thuc-hanh-reflog$ git log --oneline
+cf5c179 (HEAD -> main) commit phien ban 3
+292e0f3 Commit phine ban 2
+88d3cf2 Commit phien ban 1
+root@ubuntu:~/thuc-hanh-reflog$ git checkout -b feature-login
+Switched to a new branch 'feature-login'
+root@ubuntu:~/thuc-hanh-reflog$ echo "Chuc nang dang nhap" > login.js
+root@ubuntu:~/thuc-hanh-reflog$ git add login.js
+root@ubuntu:~/thuc-hanh-reflog$ git commit -m "Phat trien module login"
+[feature-login 22705e5] Phat trien module login
+ 1 file changed, 1 insertion(+)
+ create mode 100644 login.js
+root@ubuntu:~/thuc-hanh-reflog$ git checkout main 
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-reflog$ git branch -D feature-login
+Deleted branch feature-login (was 22705e5).
+root@ubuntu:~/thuc-hanh-reflog$ git branch
+* main
+root@ubuntu:~/thuc-hanh-reflog$ git reflog
+cf5c179 (HEAD -> main) HEAD@{0}: checkout: moving from feature-login to main
+22705e5 HEAD@{1}: commit: Phat trien module login
+cf5c179 (HEAD -> main) HEAD@{2}: checkout: moving from main to feature-login
+cf5c179 (HEAD -> main) HEAD@{3}: reset: moving to HEAD@{1}
+88d3cf2 HEAD@{4}: reset: moving to HEAD~2
+cf5c179 (HEAD -> main) HEAD@{5}: commit: commit phien ban 3
+292e0f3 HEAD@{6}: commit: Commit phine ban 2
+88d3cf2 HEAD@{7}: commit (initial): Commit phien ban 1
+root@ubuntu:~/thuc-hanh-reflog$ git branch feature-login HEAD@{1}
+root@ubuntu:~/thuc-hanh-reflog$ git branch
+  feature-login
+* main
+root@ubuntu:~/thuc-hanh-reflog$ ls -la
+total 16
+drwx------ 3 root root 4096 Dec 17 16:30 .
+drwx------ 5 root root 4096 Dec 17 16:32 ..
+drwx------ 8 root root 4096 Dec 17 16:30 .git
+-rw------- 1 root root   36 Dec 17 16:28 file.txt
+root@ubuntu:~/thuc-hanh-reflog$ git checkout main
+Already on 'main'
+root@ubuntu:~/thuc-hanh-reflog$ echo "Ghi chu bo sung" >> file.txt
+root@ubuntu:~/thuc-hanh-reflog$ git commit -a --amend -m "Commit phien ban 3 da bi sua thong diep"
+[main c767c24] Commit phien ban 3 da bi sua thong diep
+ Date: Thu Dec 17 16:22:40 2026 +0000
+ 1 file changed, 2 insertions(+)
+root@ubuntu:~/thuc-hanh-reflog$ git log -1 --oneline
+c767c24 (HEAD -> main) Commit phien ban 3 da bi sua thong diep
+root@ubuntu:~/thuc-hanh-reflog$ git reflog
+c767c24 (HEAD -> main) HEAD@{0}: commit (amend): Commit phien ban 3 da bi sua thong diep
+cf5c179 HEAD@{1}: checkout: moving from main to main
+cf5c179 HEAD@{2}: checkout: moving from feature-login to main
+22705e5 (feature-login) HEAD@{3}: commit: Phat trien module login
+cf5c179 HEAD@{4}: checkout: moving from main to feature-login
+cf5c179 HEAD@{5}: reset: moving to HEAD@{1}
+88d3cf2 HEAD@{6}: reset: moving to HEAD~2
+cf5c179 HEAD@{7}: commit: commit phien ban 3
+292e0f3 HEAD@{8}: commit: Commit phine ban 2
+88d3cf2 HEAD@{9}: commit (initial): Commit phien ban 1
+root@ubuntu:~/thuc-hanh-reflog$ git reset --hard HEAD@{1} 
+HEAD is now at cf5c179 commit phien ban 3
+root@ubuntu:~/thuc-hanh-reflog$ git log -1 --oneline
+cf5c179 (HEAD -> main) commit phien ban 3
+root@ubuntu:~/thuc-hanh-reflog$ cd ~
+root@ubuntu:~$ mkdir rescue-demo && cd resuce-demo
+bash: cd: resuce-demo: No such file or directory
+root@ubuntu:~$ git init 
+Initialized empty Git repository in /root/.git/
+root@ubuntu:~$ echo "1" > a.txt && git add . && git commit -m "C1"
+warning: adding embedded git repository: thuc-hanh-reflog
+hint: You've added another git repository inside your current repository.
+hint: Clones of the outer repository will not contain the contents of
+hint: the embedded repository and will not know how to obtain it.
+hint: If you meant to add a submodule, use:
+hint: 
+hint:   git submodule add <url> thuc-hanh-reflog
+hint: 
+hint: If you added this path by mistake, you can remove it from the
+hint: index with:
+hint: 
+hint:   git rm --cached thuc-hanh-reflog
+hint: 
+hint: See "git help submodule" for more information.
+[main (root-commit) 205b5ce] C1
+ 14 files changed, 183 insertions(+)
+ create mode 100644 .bashrc
+ create mode 100644 .gitconfig
+ create mode 100644 .lesshst
+ create mode 100644 .profile
+ create mode 100644 .ssh/authorized_keys
+ create mode 100644 .ssh/id_rsa
+ create mode 100644 .ssh/id_rsa.pub
+ create mode 100644 .ssh/known_hosts
+ create mode 100644 .theia/settings.json
+ create mode 100644 .vimrc
+ create mode 100644 .wget-hsts
+ create mode 100644 a.txt
+ create mode 120000 filesystem
+ create mode 160000 thuc-hanh-reflog
+root@ubuntu:~$ echo "2" > b.txt && git add . && git commit -m "C2"
+[main 88efd1a] C2
+ 1 file changed, 1 insertion(+)
+ create mode 100644 b.txt
+root@ubuntu:~$ echo "3" > c.txt && git add . && git commit -m "C3"
+[main 6a87005] C3
+ 1 file changed, 1 insertion(+)
+ create mode 100644 c.txt
+root@ubuntu:~$ git reset --hard HEAD~1
+HEAD is now at 88efd1a C2
+root@ubuntu:~$ git reflog
+88efd1a (HEAD -> main) HEAD@{0}: reset: moving to HEAD~1
+6a87005 HEAD@{1}: commit: C3
+88efd1a (HEAD -> main) HEAD@{2}: commit: C2
+205b5ce HEAD@{3}: commit (initial): C1
+root@ubuntu:~$ git branch rescue-branch HEAD@{1}
+root@ubuntu:~$ git checkout rescue-branch
+Switched to branch 'rescue-branch'
+root@ubuntu:~$ git log --oneline
+6a87005 (HEAD -> rescue-branch) C3
+88efd1a (main) C2
+205b5ce C1
+root@ubuntu:~$ ^C
+root@ubuntu:~$ 
