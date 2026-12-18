@@ -1,0 +1,122 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defaultBranch main
+root@ubuntu:~$ mkdir du-an-tracking
+root@ubuntu:~$ cd du-an-tracking
+root@ubuntu:~/du-an-tracking$ git init
+Initialized empty Git repository in /root/du-an-tracking/.git/
+root@ubuntu:~/du-an-tracking$ echo "# Du an quan ly san pham" > README.md
+root@ubuntu:~/du-an-tracking$ echo "console.log('Khoi chay he thong');" > index.js
+root@ubuntu:~/du-an-tracking$ git add .
+root@ubuntu:~/du-an-tracking$ git commit -m "Khoi tao du an voi README va index.js"
+[main (root-commit) 72792df] Khoi tao du an voi README va index.js
+ 2 files changed, 2 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 index.js
+root@ubuntu:~/du-an-tracking$ git branch -M main
+root@ubuntu:~/du-an-tracking$ git remote add origin https://github.com/tai-khoan-cua-ban/du-an-tracking.git
+root@ubuntu:~/du-an-tracking$ git remote -v
+origin  https://github.com/tai-khoan-cua-ban/du-an-tracking.git (fetch)
+origin  https://github.com/tai-khoan-cua-ban/du-an-tracking.git (push)
+root@ubuntu:~/du-an-tracking$ git push -u origin main
+Username for 'https://github.com': echo "// Bo sung ghi chu logic" >> index.js
+Password for 'https://echo%20%22%2F%2F%20Bo%20sung%20ghi%20chu%20logic%22%20%3E%3E%20index.js@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/du-an-tracking.git/'
+root@ubuntu:~/du-an-tracking$ git commit -am "Cap nhat ghi chu cho index.js"
+On branch main
+nothing to commit, working tree clean
+root@ubuntu:~/du-an-tracking$ git push
+fatal: The current branch main has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin main
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+
+root@ubuntu:~/du-an-tracking$ git pull
+Username for 'https://github.com': nguyen van a 
+Password for 'https://nguyen%20van%20a%20@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/du-an-tracking.git/'
+root@ubuntu:~/du-an-tracking$ git checkout -b feature-api
+Switched to a new branch 'feature-api'
+root@ubuntu:~/du-an-tracking$ echo "const api = '/api/v1';" > api.js
+root@ubuntu:~/du-an-tracking$ git add api.js
+root@ubuntu:~/du-an-tracking$ git commit -m "feat: Khoi tao file api.js"
+[feature-api 9fa385c] feat: Khoi tao file api.js
+ 1 file changed, 1 insertion(+)
+ create mode 100644 api.js
+root@ubuntu:~/du-an-tracking$ git push -u origin feature-api
+Username for 'https://github.com': nguyen van a 
+Password for 'https://nguyen%20van%20a%20@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/du-an-tracking.git/'
+root@ubuntu:~/du-an-tracking$ git checkout -b feature-report
+Switched to a new branch 'feature-report'
+root@ubuntu:~/du-an-tracking$ echo "Bao cao he thong" > report.txt
+root@ubuntu:~/du-an-tracking$ git add report.txt
+root@ubuntu:~/du-an-tracking$ git commit -m "feat: Tao bao cao ban dau"
+[feature-report bc50230] feat: Tao bao cao ban dau
+ 1 file changed, 1 insertion(+)
+ create mode 100644 report.txt
+root@ubuntu:~/du-an-tracking$ git branch --set-upstream-to=origin/feature-api
+fatal: the requested upstream branch 'origin/feature-api' does not exist
+hint: 
+hint: If you are planning on basing your work on an upstream
+hint: branch that already exists at the remote, you may need to
+hint: run "git fetch" to retrieve it.
+hint: 
+hint: If you are planning to push out a new local branch that
+hint: will track its remote counterpart, you may want to use
+hint: "git push -u" to set the upstream config as you push.
+hint: Disable this message with "git config advice.setUpstreamFailure false"
+root@ubuntu:~/du-an-tracking$ git branch --unset-upstream
+fatal: branch 'feature-report' has no upstream information
+root@ubuntu:~/du-an-tracking$ git branch -vv
+  feature-api    9fa385c feat: Khoi tao file api.js
+* feature-report bc50230 feat: Tao bao cao ban dau
+  main           72792df Khoi tao du an voi README va index.js
+root@ubuntu:~/du-an-tracking$ git remote show origin
+Username for 'https://github.com': nguyen van a 
+Password for 'https://nguyen%20van%20a%20@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/du-an-tracking.git/'
+root@ubuntu:~/du-an-tracking$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/du-an-tracking$ echo "// Commit test ahead" >> index.js
+root@ubuntu:~/du-an-tracking$ git commit -am "test: Check ahead status"
+[main 3696a8a] test: Check ahead status
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/du-an-tracking$ git branch -vv
+  feature-api    9fa385c feat: Khoi tao file api.js
+  feature-report bc50230 feat: Tao bao cao ban dau
+* main           3696a8a test: Check ahead status
+root@ubuntu:~/du-an-tracking$ git push
+fatal: The current branch main has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin main
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+
+root@ubuntu:~/du-an-tracking$ git branch -vv
+  feature-api    9fa385c feat: Khoi tao file api.js
+  feature-report bc50230 feat: Tao bao cao ban dau
+* main           3696a8a test: Check ahead status
+root@ubuntu:~/du-an-tracking$ git fetch origin
+Username for 'https://github.com': git checkout --track origin/release-v1.0
+Password for 'https://git%20checkout%20--track%20origin%2Frelease-v1.0@github.com': 
+root@ubuntu:~/du-an-tracking$ ^[[200~git checkout --track origin/release-v1.0
+git: command not found
+root@ubuntu:~/du-an-tracking$ Password for 'https://git%20checkout~12345
+> ^C
+root@ubuntu:~/du-an-tracking$ git checkout --track origin/release-v1.0
+fatal: 'origin/release-v1.0' is not a commit and a branch 'release-v1.0' cannot be created from it
+root@ubuntu:~/du-an-tracking$ git branch -vv
+  feature-api    9fa385c feat: Khoi tao file api.js
+  feature-report bc50230 feat: Tao bao cao ban dau
+* main           3696a8a test: Check ahead status
+root@ubuntu:~/du-an-tracking$ 
