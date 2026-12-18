@@ -1,0 +1,212 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~$ ^C
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defaultBranch main
+root@ubuntu:~$ git config --global pull.rebase false
+root@ubuntu:~$ mkdir mo-phong-xung-dot
+root@ubuntu:~$ cd mo-phong-xung-dot
+root@ubuntu:~/mo-phong-xung-dot$ git init --bare server-repo.git
+Initialized empty Git repository in /root/mo-phong-xung-dot/server-repo.git/
+root@ubuntu:~/mo-phong-xung-dot$ git clone server-repo.git dev-a
+Cloning into 'dev-a'...
+warning: You appear to have cloned an empty repository.
+done.
+root@ubuntu:~/mo-phong-xung-dot$ git clone server-repo.git dev-b
+Cloning into 'dev-b'...
+warning: You appear to have cloned an empty repository.
+done.
+root@ubuntu:~/mo-phong-xung-dot$ cd dev-a
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ git checkout -b main
+Switched to a new branch 'main'
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ cat << 'EOF' > server.js
+> const port = 3000;
+> console.log("May chu khoi chay tai cong:", port);
+> EOF
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ git add server.js
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ git commit -m "Khoi tao ma nguon may chu voi port 3000"
+[main (root-commit) 0ae9327] Khoi tao ma nguon may chu voi port 3000
+ 1 file changed, 2 insertions(+)
+ create mode 100644 server.js
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ git push -u origin main
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 295 bytes | 295.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To /root/mo-phong-xung-dot/server-repo.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ cd ../dev-b
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git checkout -b main
+Switched to a new branch 'main'
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git pull origin main
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (3/3), 275 bytes | 275.00 KiB/s, done.
+From /root/mo-phong-xung-dot/server-repo
+ * branch            main       -> FETCH_HEAD
+ * [new branch]      main       -> origin/main
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ cd ../dev-a
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ cat << 'EOF' > server.js
+> const port = 5000;
+> console.log("May chu khoi chay tai cong:", port);
+> EOF
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ git commit -am "Dev A: Doi cong ket noi server sang 5000"
+[main bda8340] Dev A: Doi cong ket noi server sang 5000
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ git push origin main
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 330 bytes | 330.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To /root/mo-phong-xung-dot/server-repo.git
+   0ae9327..bda8340  main -> main
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ cd ../dev-b
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ cat << 'EOF' > server.js
+> const port = 8080;
+> console.log("May chu khoi chay tai cong:", port);
+> EOF
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git commit -am "Dev B: Doi cong ket noi server sang 8080"
+[main 516ee47] Dev B: Doi cong ket noi server sang 8080
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git push origin main
+To /root/mo-phong-xung-dot/server-repo.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to '/root/mo-phong-xung-dot/server-repo.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git pull origin main
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (3/3), 310 bytes | 310.00 KiB/s, done.
+From /root/mo-phong-xung-dot/server-repo
+ * branch            main       -> FETCH_HEAD
+   0ae9327..bda8340  main       -> origin/main
+Auto-merging server.js
+CONFLICT (content): Merge conflict in server.js
+Automatic merge failed; fix conflicts and then commit the result.
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git status
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+        both modified:   server.js
+
+no changes added to commit (use "git add" and/or "git commit -a")
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ cat server.js
+<<<<<<< HEAD
+const port = 8080;
+=======
+const port = 5000;
+
+>>>>>>> bda8340dda6b81bc62fa1c0571984d48c01139df
+console.log("May chu khoi chay tai cong:", port);
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ <<<<<<< HEAD
+bash: syntax error near unexpected token `<<<'
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ const port = 8080;
+Command 'const' not found, did you mean:
+  command 'coinst' from deb coinst (1.9.3-5)
+Try: apt install <deb name>
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ const port = 5000;
+Command 'const' not found, did you mean:
+  command 'coinst' from deb coinst (1.9.3-5)
+Try: apt install <deb name>
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ >>>>>>> 2f1a3b4... Dev A: Doi cong ket noi server sang 5000
+bash: syntax error near unexpected token `>>'
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ console.log("May chu khoi chay tai cong:", port);
+bash: syntax error near unexpected token `"May chu khoi chay tai cong:",'
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ cat << 'EOF' > server.js
+> const port = process.env.PORT || 8080;
+> console.log("May chu khoi chay tai cong:", port);
+> EOF
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git add server.js
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git status
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+All conflicts fixed but you are still merging.
+  (use "git commit" to conclude merge)
+
+Changes to be committed:
+        modified:   server.js
+
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git commit -m "merge: Giai quyet xung dot cong ket noi giua Dev A va Dev B"
+[main 9723dee] merge: Giai quyet xung dot cong ket noi giua Dev A va Dev B
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git push origin main
+Enumerating objects: 10, done.
+Counting objects: 100% (10/10), done.
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (6/6), 689 bytes | 689.00 KiB/s, done.
+Total 6 (delta 0), reused 0 (delta 0), pack-reused 0
+To /root/mo-phong-xung-dot/server-repo.git
+   bda8340..9723dee  main -> main
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ cd ../dev-a
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ git pull origin main
+remote: Enumerating objects: 10, done.
+remote: Counting objects: 100% (10/10), done.
+remote: Compressing objects: 100% (4/4), done.
+remote: Total 6 (delta 0), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (6/6), 669 bytes | 669.00 KiB/s, done.
+From /root/mo-phong-xung-dot/server-repo
+ * branch            main       -> FETCH_HEAD
+   bda8340..9723dee  main       -> origin/main
+Updating bda8340..9723dee
+Fast-forward
+ server.js | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ cat server.js
+const port = process.env.PORT || 8080;
+console.log("May chu khoi chay tai cong:", port);
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ cd ../dev-a
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ echo '{"env": "production"}' > config.json
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ git add config.json
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ git commit -m "Dev A: Add config.json"
+[main 5281e20] Dev A: Add config.json
+ 1 file changed, 1 insertion(+)
+ create mode 100644 config.json
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ git push origin main
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 315 bytes | 315.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To /root/mo-phong-xung-dot/server-repo.git
+   9723dee..5281e20  main -> main
+root@ubuntu:~/mo-phong-xung-dot/dev-a$ cd ../dev-b
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ echo '{"env": "development"}' > config.json
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git add config.json
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git commit -m "Dev B: Add config.json"
+[main 6136058] Dev B: Add config.json
+ 1 file changed, 1 insertion(+)
+ create mode 100644 config.json
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git pull origin main
+remote: Enumerating objects: 4, done.
+remote: Counting objects: 100% (4/4), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (3/3), 295 bytes | 295.00 KiB/s, done.
+From /root/mo-phong-xung-dot/server-repo
+ * branch            main       -> FETCH_HEAD
+   9723dee..5281e20  main       -> origin/main
+Auto-merging config.json
+CONFLICT (add/add): Merge conflict in config.json
+Automatic merge failed; fix conflicts and then commit the result.
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ git merge --abort
+root@ubuntu:~/mo-phong-xung-dot/dev-b$ 
