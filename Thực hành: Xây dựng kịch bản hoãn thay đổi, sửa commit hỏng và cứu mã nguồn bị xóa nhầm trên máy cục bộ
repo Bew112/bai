@@ -1,0 +1,176 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defualtBranch main
+root@ubuntu:~$ mkdir cuu-ho-ma-nguon
+root@ubuntu:~$ cd cuu-ho-ma-nguon
+root@ubuntu:~/cuu-ho-ma-nguon$ git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint:   git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint:   git branch -m <name>
+Initialized empty Git repository in /root/cuu-ho-ma-nguon/.git/
+root@ubuntu:~/cuu-ho-ma-nguon$ echo "Ma nguon on dinh phien ban 1" > index.html
+root@ubuntu:~/cuu-ho-ma-nguon$ git add index.html
+root@ubuntu:~/cuu-ho-ma-nguon$ git commit -m "Khoi tao on dinh phien ban 1.0"
+[master (root-commit) 4268fa1] Khoi tao on dinh phien ban 1.0
+ 1 file changed, 1 insertion(+)
+ create mode 100644 index.html
+root@ubuntu:~/cuu-ho-ma-nguon$ echo "Doan ma moi tinh nang dang viet do" >> index.html
+root@ubuntu:~/cuu-ho-ma-nguon$ echo "Ghi chu tinh nang chua xong" draft.txt
+Ghi chu tinh nang chua xong draft.txt
+root@ubuntu:~/cuu-ho-ma-nguon$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+root@ubuntu:~/cuu-ho-ma-nguon$ git stash -u -m "Tam hoan tinh nang moi dang viet do"
+Saved working directory and index state On master: Tam hoan tinh nang moi dang viet do
+root@ubuntu:~/cuu-ho-ma-nguon$ git status
+On branch master
+nothing to commit, working tree clean
+root@ubuntu:~/cuu-ho-ma-nguon$ echo "<!-- Da sua loi bao mat cap bach -->" >> index.html
+bash: !-: event not found
+root@ubuntu:~/cuu-ho-ma-nguon$ git commit -am"Hotfix: Khac phu loi bao mat khan cap"
+On branch master
+nothing to commit, working tree clean
+root@ubuntu:~/cuu-ho-ma-nguon$ git stash list
+stash@{0}: On master: Tam hoan tinh nang moi dang viet do
+root@ubuntu:~/cuu-ho-ma-nguon$ git stash pop
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (cd0d17ca56b9b9475b2dd83cbbd3b739c337f81c)
+root@ubuntu:~/cuu-ho-ma-nguon$ echo "Chuc nang thanh toan" > payment.js
+root@ubuntu:~/cuu-ho-ma-nguon$ echo "API_KEY_SECRET=123456" > env
+root@ubuntu:~/cuu-ho-ma-nguon$ echo "API_KEY_SECRET=123456" > .env
+root@ubuntu:~/cuu-ho-ma-nguon$ git add .
+root@ubuntu:~/cuu-ho-ma-nguon$ git commit -m "Phat trien thanh toan va quen lo file secret"
+[master df03cc3] Phat trien thanh toan va quen lo file secret
+ 4 files changed, 4 insertions(+)
+ create mode 100644 .env
+ create mode 100644 env
+ create mode 100644 payment.js
+root@ubuntu:~/cuu-ho-ma-nguon$ git log -1 --oneline
+df03cc3 (HEAD -> master) Phat trien thanh toan va quen lo file secret
+root@ubuntu:~/cuu-ho-ma-nguon$ git reset --soft HEAD~1
+root@ubuntu:~/cuu-ho-ma-nguon$ git status 
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   .env
+        new file:   env
+        modified:   index.html
+        new file:   payment.js
+
+root@ubuntu:~/cuu-ho-ma-nguon$ git restore --staged .env
+root@ubuntu:~/cuu-ho-ma-nguon$ echo ".env" >> .gitignore
+root@ubuntu:~/cuu-ho-ma-nguon$ git add .gitignore
+root@ubuntu:~/cuu-ho-ma-nguon$ git commit -m"feat: Bo sung chuc nang thanh toan trong payment.js" 
+[master 3c2d350] feat: Bo sung chuc nang thanh toan trong payment.js
+ 4 files changed, 4 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 env
+ create mode 100644 payment.js
+root@ubuntu:~/cuu-ho-ma-nguon$ git log -1 --oneline
+3c2d350 (HEAD -> master) feat: Bo sung chuc nang thanh toan trong payment.js
+root@ubuntu:~/cuu-ho-ma-nguon$ rm index.html
+root@ubuntu:~/cuu-ho-ma-nguon$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        deleted:    index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+root@ubuntu:~/cuu-ho-ma-nguon$ git restore index.html
+root@ubuntu:~/cuu-ho-ma-nguon$ cat index.html
+Ma nguon on dinh phien ban 1
+Doan ma moi tinh nang dang viet do
+root@ubuntu:~/cuu-ho-ma-nguon$ rm payment.js gitignore
+rm: cannot remove 'gitignore': No such file or directory
+root@ubuntu:~/cuu-ho-ma-nguon$ git restore >
+bash: syntax error near unexpected token `newline'
+root@ubuntu:~/cuu-ho-ma-nguon$ git restore >
+bash: syntax error near unexpected token `newline'
+root@ubuntu:~/cuu-ho-ma-nguon$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        deleted:    payment.js
+
+no changes added to commit (use "git add" and/or "git commit -a")
+root@ubuntu:~/cuu-ho-ma-nguon$ git reset hard HEAD~2
+fatal: ambiguous argument 'hard': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+root@ubuntu:~/cuu-ho-ma-nguon$ git log --oneline
+3c2d350 (HEAD -> master) feat: Bo sung chuc nang thanh toan trong payment.js
+4268fa1 Khoi tao on dinh phien ban 1.0
+root@ubuntu:~/cuu-ho-ma-nguon$ git reflog
+3c2d350 (HEAD -> master) HEAD@{0}: commit: feat: Bo sung chuc nang thanh toan trong payment.js
+4268fa1 HEAD@{1}: reset: moving to HEAD~1
+df03cc3 HEAD@{2}: commit: Phat trien thanh toan va quen lo file secret
+4268fa1 HEAD@{3}: reset: moving to HEAD
+4268fa1 HEAD@{4}: commit (initial): Khoi tao on dinh phien ban 1.0
+root@ubuntu:~/cuu-ho-ma-nguon$ git reset --hard HEAD@{1}
+HEAD is now at 4268fa1 Khoi tao on dinh phien ban 1.0
+root@ubuntu:~/cuu-ho-ma-nguon$ git log --oneline 
+4268fa1 (HEAD -> master) Khoi tao on dinh phien ban 1.0
+root@ubuntu:~/cuu-ho-ma-nguon$ echo "MO hinh kiem thu stash branch" > test.txt
+root@ubuntu:~/cuu-ho-ma-nguon$ git stash -u -m "Phat trien do dang test.txt"
+Saved working directory and index state On master: Phat trien do dang test.txt
+root@ubuntu:~/cuu-ho-ma-nguon$ git stash branch feature-test
+Switched to a new branch 'feature-test'
+Already up to date.
+On branch feature-test
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .env
+        test.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+Dropped refs/stash@{0} (412dcc2eec2b50c8f74a2b95f6266cc2d38ea713)
+root@ubuntu:~/cuu-ho-ma-nguon$ git branch
+* feature-test
+  master
+root@ubuntu:~/cuu-ho-ma-nguon$ git status 
+On branch feature-test
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .env
+        test.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+root@ubuntu:~/cuu-ho-ma-nguon$ echo "Commit 1" > file.txt && git add . && git commit -m "Add file1"
+[feature-test d837a75] Add file1
+ 3 files changed, 3 insertions(+)
+ create mode 100644 .env
+ create mode 100644 file.txt
+ create mode 100644 test.txt
+root@ubuntu:~/cuu-ho-ma-nguon$ echo "Commit 2" > file.txt && git add . && git commit -m "Add file2" 
+[feature-test a7b6b57] Add file2
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+root@ubuntu:~/cuu-ho-ma-nguon$ git reset --hard HEAD~1
+HEAD is now at d837a75 Add file1
+root@ubuntu:~/cuu-ho-ma-nguon$ git branch recover-branch HEAD@{1}
+root@ubuntu:~/cuu-ho-ma-nguon$ git checkout recover-branch
+Switched to branch 'recover-branch'
+root@ubuntu:~/cuu-ho-ma-nguon$ git log --oneline
+a7b6b57 (HEAD -> recover-branch) Add file2
+d837a75 (feature-test) Add file1
+4268fa1 (master) Khoi tao on dinh phien ban 1.0
+root@ubuntu:~/cuu-ho-ma-nguon$ 
