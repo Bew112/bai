@@ -1,0 +1,74 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defaultBranch main
+root@ubuntu:~$ mkdir du-an-tracking-1510
+root@ubuntu:~$ cd du-an-tracking-1510
+root@ubuntu:~/du-an-tracking-1510$ git init
+Initialized empty Git repository in /root/du-an-tracking-1510/.git/
+root@ubuntu:~/du-an-tracking-1510$ git branch -M main
+root@ubuntu:~/du-an-tracking-1510$ echo "# Du an Tracking" > README.md
+root@ubuntu:~/du-an-tracking-1510$ git add README.md
+root@ubuntu:~/du-an-tracking-1510$ git commit -m "chore: Khoi tao du an ban dau"
+[main (root-commit) 73e5188] chore: Khoi tao du an ban dau
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+root@ubuntu:~/du-an-tracking-1510$ git remote add origin https://github.com/tai-khoan-cua-ban/du-an-tracking-1510.git
+root@ubuntu:~/du-an-tracking-1510$ git push -u origin main
+Username for 'https://github.com': nguyen van a 
+Password for 'https://nguyen%20van%20a%20@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/du-an-tracking-1510.git/'
+root@ubuntu:~/du-an-tracking-1510$ git checkout main
+Already on 'main'
+root@ubuntu:~/du-an-tracking-1510$ git pull origin main
+Username for 'https://github.com': nguyen van a
+Password for 'https://nguyen%20van%20a@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/du-an-tracking-1510.git/'
+root@ubuntu:~/du-an-tracking-1510$ ^C
+root@ubuntu:~/du-an-tracking-1510$ git checkout -b feature-user-auth
+Switched to a new branch 'feature-user-auth'
+root@ubuntu:~/du-an-tracking-1510$ cat << 'EOF' > auth.js
+> function authenticateUser(username, password) {
+> var defaultToken = "temp-secret-token";
+> if (username == "admin" && password == "123456") {
+> return { status: 200, token: defaultToken };
+> }
+> return { status: 401, error: "Unauthorized" };
+> }
+> module.exports = { authenticateUser };
+> EOF
+root@ubuntu:~/du-an-tracking-1510$ git add auth.js
+root@ubuntu:~/du-an-tracking-1510$ git commit -m "feat: Khoi tao ham authenticateUser trong auth.js"
+[feature-user-auth 9325b62] feat: Khoi tao ham authenticateUser trong auth.js
+ 1 file changed, 8 insertions(+)
+ create mode 100644 auth.js
+root@ubuntu:~/du-an-tracking-1510$ git push -u origin feature-user-auth
+Username for 'https://github.com': nguyen van a
+Password for 'https://nguyen%20van%20a@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/du-an-tracking-1510.git/'
+root@ubuntu:~/du-an-tracking-1510$ ^C
+root@ubuntu:~/du-an-tracking-1510$ Bo sung module xac thuc nguoi dung co ban phuc vu dang nhap.
+Bo: command not found
+root@ubuntu:~/du-an-tracking-1510$ git add .
+root@ubuntu:~/du-an-tracking-1510$ git commit -m "refactor: fix code per review comments"
+On branch feature-user-auth
+nothing to commit, working tree clean
+root@ubuntu:~/du-an-tracking-1510$ git push origin feature-user-auth
+Username for 'https://github.com': git checkout feature-user-auth
+Password for 'https://git%20checkout%20feature-user-auth@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/du-an-tracking-1510.git/'
+root@ubuntu:~/du-an-tracking-1510$ ^C
+root@ubuntu:~/du-an-tracking-1510$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/du-an-tracking-1510$ git pull origin feature-user-auth
+Username for 'https://github.com': nguyen van a 
+Password for 'https://nguyen%20van%20a%20@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/du-an-tracking-1510.git/'
+root@ubuntu:~/du-an-tracking-1510$ cat auth.js
+cat: auth.js: No such file or directory
+root@ubuntu:~/du-an-tracking-1510$ ^C
+root@ubuntu:~/du-an-tracking-1510$ 
