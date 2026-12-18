@@ -1,0 +1,162 @@
+root@ubuntu:~$ mkdir personal-data-processor
+root@ubuntu:~$ cd personal-data-processor
+root@ubuntu:~/personal-data-processor$ git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint:   git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint:   git branch -m <name>
+Initialized empty Git repository in /root/personal-data-processor/.git/
+root@ubuntu:~/personal-data-processor$ git branch -M main
+root@ubuntu:~/personal-data-processor$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~/personal-data-processor$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~/personal-data-processor$ git config --local --list
+core.repositoryformatversion=0
+core.filemode=true
+core.bare=false
+core.logallrefupdates=true
+root@ubuntu:~/personal-data-processor$ cat << 'EOF' > .gitignore
+> .venv/
+> venv/
+> _pycache_/
+> *.pyc
+> *.log
+> temp/
+> output/
+> .env
+> secret.json
+> EOF
+root@ubuntu:~/personal-data-processor$ git add .gitignore
+root@ubuntu:~/personal-data-processor$ git commit -m "chore: Khoi tao tep .gitignore loai tep va moi truong ao"
+[main (root-commit) 247735f] chore: Khoi tao tep .gitignore loai tep va moi truong ao
+ 1 file changed, 9 insertions(+)
+ create mode 100644 .gitignore
+root@ubuntu:~/personal-data-processor$ cat << 'EOF' > data_processor.py
+> def processor_data(raw_numbers):
+> if not raw_number:
+> return []
+> return [n * 2 for n in raw_number ] 
+> if _name_== "_main_": 
+> sample = [1,2,3,4]
+> print("Ket qua:", process_data(sample))
+> EOF
+root@ubuntu:~/personal-data-processor$ echo "API_KEY_secret_key_123456" > .env
+root@ubuntu:~/personal-data-processor$ git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        data_processor.py
+
+nothing added to commit but untracked files present (use "git add" to track)
+root@ubuntu:~/personal-data-processor$ git add dataprocessor.py
+fatal: pathspec 'dataprocessor.py' did not match any files
+root@ubuntu:~/personal-data-processor$ git commit -m "feat dany xay ham process_data nhan doi gia tri chuoi so"
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        data_processor.py
+
+nothing added to commit but untracked files present (use "git add" to track)
+root@ubuntu:~/personal-data-processor$ cat << 'EOF' > README.md
+> Module xu ly va tinh toan du lieu ca nhan.
+> EOF
+root@ubuntu:~/personal-data-processor$ git add README.md
+root@ubuntu:~/personal-data-processor$ git commit --amend -m "feat: dung xay ham process_data kem theo README huong dan "
+[main 8218a02] feat: dung xay ham process_data kem theo README huong dan
+ Date: Fri Dec 18 02:25:34 2026 +0000
+ 2 files changed, 10 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+root@ubuntu:~/personal-data-processor$ git log --oneline
+8218a02 (HEAD -> main) feat: dung xay ham process_data kem theo README huong dan
+root@ubuntu:~/personal-data-processor$ cat << 'EOF' >> data_processor.py
+> def broken_logic(): 
+> raise SystemEorror("Loi nghiem trong")
+> EOF
+root@ubuntu:~/personal-data-processor$ git diff
+root@ubuntu:~/personal-data-processor$ git add data_processor.py
+root@ubuntu:~/personal-data-processor$ git diff --staged
+diff --git a/data_processor.py b/data_processor.py
+new file mode 100644
+index 0000000..6cdd47c
+--- /dev/null
++++ b/data_processor.py
+@@ -0,0 +1,9 @@
++def processor_data(raw_numbers):
++if not raw_number:
++return []
++return [n * 2 for n in raw_number ] 
++if _name_== "_main_": 
++sample = [1,2,3,4]
++print("Ket qua:", process_data(sample))
++def broken_logic(): 
++raise SystemEorror("Loi nghiem trong")
+root@ubuntu:~/personal-data-processor$ git restore --staged data_processor.py
+root@ubuntu:~/personal-data-processor$ git restore data_processor.py
+error: pathspec 'data_processor.py' did not match any file(s) known to git
+root@ubuntu:~/personal-data-processor$ git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        data_processor.py
+
+nothing added to commit but untracked files present (use "git add" to track)
+root@ubuntu:~/personal-data-processor$ cat << 'EOF' >> data_processor.py
+> def filter_even_numbers(number):
+> pass
+> EOF
+root@ubuntu:~/personal-data-processor$ git stash push -m "wip: dang viet do ham filter_even_numbers"
+No local changes to save
+root@ubuntu:~/personal-data-processor$ git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        data_processor.py
+
+nothing added to commit but untracked files present (use "git add" to track)
+root@ubuntu:~/personal-data-processor$ git stash poop
+fatal: subcommand wasn't specified; 'push' can't be assumed due to unexpected token 'poop'
+root@ubuntu:~/personal-data-processor$ git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        data_processor.py
+
+nothing added to commit but untracked files present (use "git add" to track)
+root@ubuntu:~/personal-data-processor$ git log --graph --oneline --decorate --all
+* 8218a02 (HEAD -> main) feat: dung xay ham process_data kem theo README huong dan
+root@ubuntu:~/personal-data-processor$ git log -1 -p
+commit 8218a020d78487125fb2719ced13a224202cd10b (HEAD -> main)
+Author: Nguyen Van A <nguyenvana@example.com>
+Date:   Fri Dec 18 02:25:34 2026 +0000
+
+    feat: dung xay ham process_data kem theo README huong dan
+
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..8722f17
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,9 @@
++.venv/
++venv/
++_pycache_/
++*.pyc
++*.log
++temp/
++output/
++.env
++secret.json
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..9c067f3
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1 @@
++Module xu ly va tinh toan du lieu ca nhan.
+root@ubuntu:~/personal-data-processor$ 
