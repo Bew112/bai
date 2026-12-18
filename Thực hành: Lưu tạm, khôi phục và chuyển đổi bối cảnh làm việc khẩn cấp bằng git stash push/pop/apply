@@ -1,0 +1,204 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defaultBranch main
+root@ubuntu:~$ mkdir thuc-hanh-stash
+root@ubuntu:~$ cd thuc-hanh-stash
+root@ubuntu:~/thuc-hanh-stash$ git init
+Initialized empty Git repository in /root/thuc-hanh-stash/.git/
+root@ubuntu:~/thuc-hanh-stash$ echo "Phien ban ung dung 1.0" > app.js
+root@ubuntu:~/thuc-hanh-stash$ git add app.js
+root@ubuntu:~/thuc-hanh-stash$ git commit -m "Khoi tao phien ban on dinh 1.0"
+[main (root-commit) 45ef35a] Khoi tao phien ban on dinh 1.0
+ 1 file changed, 1 insertion(+)
+ create mode 100644 app.js
+root@ubuntu:~/thuc-hanh-stash$ git checkout -b feature-cart
+Switched to a new branch 'feature-cart'
+root@ubuntu:~/thuc-hanh-stash$ echo "// Dang viet do chuc nang gio hang" >> app.js
+root@ubuntu:~/thuc-hanh-stash$ echo "function Cart() { this.items = []; }" > cart.js
+root@ubuntu:~/thuc-hanh-stash$ git status
+On branch feature-cart
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   app.js
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        cart.js
+
+no changes added to commit (use "git add" and/or "git commit -a")
+root@ubuntu:~/thuc-hanh-stash$ git stash push -u -m "Phat trien gio hang dang do gom cart.js"
+Saved working directory and index state On feature-cart: Phat trien gio hang dang do gom cart.js
+root@ubuntu:~/thuc-hanh-stash$ git status
+On branch feature-cart
+nothing to commit, working tree clean
+root@ubuntu:~/thuc-hanh-stash$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-stash$ git checkout -b hotfix-security
+Switched to a new branch 'hotfix-security'
+root@ubuntu:~/thuc-hanh-stash$ echo "// Va lo hong bao mat cap bach" >> app.js
+root@ubuntu:~/thuc-hanh-stash$ git commit -am "hotfix: Xu ly lo hong bao mat he thong"
+[hotfix-security bc9c3b0] hotfix: Xu ly lo hong bao mat he thong
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-stash$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-stash$ git merge hotfix-security
+Updating 45ef35a..bc9c3b0
+Fast-forward
+ app.js | 1 +
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-stash$ git branch -d hotfix-security
+Deleted branch hotfix-security (was bc9c3b0).
+root@ubuntu:~/thuc-hanh-stash$ git checkout feature-cart
+Switched to branch 'feature-cart'
+root@ubuntu:~/thuc-hanh-stash$ git stash list
+stash@{0}: On feature-cart: Phat trien gio hang dang do gom cart.js
+root@ubuntu:~/thuc-hanh-stash$ git stash show -p stash@{0}
+diff --git a/app.js b/app.js
+index 99c4da2..54e283d 100644
+--- a/app.js
++++ b/app.js
+@@ -1 +1,2 @@
+ Phien ban ung dung 1.0
++// Dang viet do chuc nang gio hang
+root@ubuntu:~/thuc-hanh-stash$ git stash apply stash@{0}
+On branch feature-cart
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   app.js
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        cart.js
+
+no changes added to commit (use "git add" and/or "git commit -a")
+root@ubuntu:~/thuc-hanh-stash$ git status
+On branch feature-cart
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   app.js
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        cart.js
+
+no changes added to commit (use "git add" and/or "git commit -a")
+root@ubuntu:~/thuc-hanh-stash$ git stash list
+stash@{0}: On feature-cart: Phat trien gio hang dang do gom cart.js
+root@ubuntu:~/thuc-hanh-stash$ git stash drop stash@{0}
+Dropped stash@{0} (f71e8b25d32dbcc4880552b65c2de44478f1b077)
+root@ubuntu:~/thuc-hanh-stash$ git stash list
+root@ubuntu:~/thuc-hanh-stash$ git stash push -u -m "Thu nghiem lenh pop"
+Saved working directory and index state On feature-cart: Thu nghiem lenh pop
+root@ubuntu:~/thuc-hanh-stash$ git stash list
+stash@{0}: On feature-cart: Thu nghiem lenh pop
+root@ubuntu:~/thuc-hanh-stash$ git stash pop
+On branch feature-cart
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   app.js
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        cart.js
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (37afec0b6b2538b0e50b6b818bb18d2b87f6c82f)
+root@ubuntu:~/thuc-hanh-stash$ git stash list
+root@ubuntu:~/thuc-hanh-stash$ git add cart.js
+root@ubuntu:~/thuc-hanh-stash$ git status -s
+ M app.js
+A  cart.js
+root@ubuntu:~/thuc-hanh-stash$ git stash push -u -m "Stash co chua tep staged"
+Saved working directory and index state On feature-cart: Stash co chua tep staged
+root@ubuntu:~/thuc-hanh-stash$ git stash pop --index
+On branch feature-cart
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   cart.js
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   app.js
+
+Dropped refs/stash@{0} (5207c8ed4ac28fb624a619a19695753d07cd2507)
+root@ubuntu:~/thuc-hanh-stash$ git status -s
+ M app.js
+A  cart.js
+root@ubuntu:~/thuc-hanh-stash$ git stash push -u -m "Luu tam truoc khi tao nhanh"
+Saved working directory and index state On feature-cart: Luu tam truoc khi tao nhanh
+root@ubuntu:~/thuc-hanh-stash$ git stash branch feature-cart-rescue stash@{0}
+Switched to a new branch 'feature-cart-rescue'
+On branch feature-cart-rescue
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   cart.js
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   app.js
+
+Dropped stash@{0} (47067b9b184a37d10d0bdf5a12307aa80182b93a)
+root@ubuntu:~/thuc-hanh-stash$ git stash clear
+root@ubuntu:~/thuc-hanh-stash$ echo "1" >> app.js && git stash push -m "Stash 1"
+Saved working directory and index state On feature-cart-rescue: Stash 1
+root@ubuntu:~/thuc-hanh-stash$ echo "2" >> app.js && git stash push -m "Stash 2"
+Saved working directory and index state On feature-cart-rescue: Stash 2
+root@ubuntu:~/thuc-hanh-stash$ echo "3" >> app.js && git stash push -m "Stash 3"
+Saved working directory and index state On feature-cart-rescue: Stash 3
+root@ubuntu:~/thuc-hanh-stash$ git stash list
+stash@{0}: On feature-cart-rescue: Stash 3
+stash@{1}: On feature-cart-rescue: Stash 2
+stash@{2}: On feature-cart-rescue: Stash 1
+root@ubuntu:~/thuc-hanh-stash$ git stash apply stash@{1}
+On branch feature-cart-rescue
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   app.js
+
+no changes added to commit (use "git add" and/or "git commit -a")
+root@ubuntu:~/thuc-hanh-stash$ git stash list
+stash@{0}: On feature-cart-rescue: Stash 3
+stash@{1}: On feature-cart-rescue: Stash 2
+stash@{2}: On feature-cart-rescue: Stash 1
+root@ubuntu:~/thuc-hanh-stash$ echo "config.local" > .gitignore
+root@ubuntu:~/thuc-hanh-stash$ echo "SECRET_KEY=123" > config.local
+root@ubuntu:~/thuc-hanh-stash$ echo "new_file.js" > new_file.js
+root@ubuntu:~/thuc-hanh-stash$ git stash push -u -m "Test flag -u"
+Saved working directory and index state On feature-cart-rescue: Test flag -u
+root@ubuntu:~/thuc-hanh-stash$ ls -la
+total 20
+drwx------ 3 root root 4096 Dec 18 04:20 .
+drwx------ 5 root root 4096 Dec 18 04:20 ..
+drwx------ 8 root root 4096 Dec 18 04:20 .git
+-rw------- 1 root root   23 Dec 18 04:20 app.js
+-rw------- 1 root root   15 Dec 18 04:20 config.local
+root@ubuntu:~/thuc-hanh-stash$ git stash pop
+On branch feature-cart-rescue
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   app.js
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+        new_file.js
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (5e82f3c09e7a823b04916a6e36311a0d98760c57)
+root@ubuntu:~/thuc-hanh-stash$ git stash push -a -m "Test flag -a"
+Saved working directory and index state On feature-cart-rescue: Test flag -a
+root@ubuntu:~/thuc-hanh-stash$ ls -la
+total 16
+drwx------ 3 root root 4096 Dec 18 04:21 .
+drwx------ 5 root root 4096 Dec 18 04:20 ..
+drwx------ 8 root root 4096 Dec 18 04:21 .git
+-rw------- 1 root root   23 Dec 18 04:21 app.js
+root@ubuntu:~/thuc-hanh-stash$ 
