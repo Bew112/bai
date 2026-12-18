@@ -1,0 +1,85 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A "
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defaultBranch main
+root@ubuntu:~$ mkdir thuc-hanh-remote
+root@ubuntu:~$ cd thuc-hanh-remote
+root@ubuntu:~/thuc-hanh-remote$ git init
+Initialized empty Git repository in /root/thuc-hanh-remote/.git/
+root@ubuntu:~/thuc-hanh-remote$ echo "# Du an dong bo Remote Git" > README.md
+root@ubuntu:~/thuc-hanh-remote$ git add README.md
+root@ubuntu:~/thuc-hanh-remote$ git commit -m "Khoi tao du an voi README.md"
+[main (root-commit) 4e72660] Khoi tao du an voi README.md
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+root@ubuntu:~/thuc-hanh-remote$ git branch -M main
+root@ubuntu:~/thuc-hanh-remote$ git remote add origin https://github.com/tai-khoan-cua-ban/thuc-hanh-remote.git
+root@ubuntu:~/thuc-hanh-remote$ git remote -v
+origin  https://github.com/tai-khoan-cua-ban/thuc-hanh-remote.git (fetch)
+origin  https://github.com/tai-khoan-cua-ban/thuc-hanh-remote.git (push)
+root@ubuntu:~/thuc-hanh-remote$ git push -u origin main
+Username for 'https://github.com': echo "Thong tin huong dan cai dat" >> README.md
+Password for 'https://echo%20%22Thong%20tin%20huong%20dan%20cai%20dat%22%20%3E%3E%20README.md@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/thuc-hanh-remote.git/'
+root@ubuntu:~/thuc-hanh-remote$ git commit -am "Cap nhat huong dan vao README.md"
+On branch main
+nothing to commit, working tree clean
+root@ubuntu:~/thuc-hanh-remote$ git push
+fatal: The current branch main has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin main
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+
+root@ubuntu:~/thuc-hanh-remote$ git checkout -b feature-login
+Switched to a new branch 'feature-login'
+root@ubuntu:~/thuc-hanh-remote$ echo "function login() { return true; }" > login.js
+root@ubuntu:~/thuc-hanh-remote$ git add login.js
+root@ubuntu:~/thuc-hanh-remote$ git commit -m "feat: Xay dung module login"
+[feature-login 1080537] feat: Xay dung module login
+ 1 file changed, 1 insertion(+)
+ create mode 100644 login.js
+root@ubuntu:~/thuc-hanh-remote$ git push -u origin feature-login
+Username for 'https://github.com': git fetch origin
+Password for 'https://git%20fetch%20origin@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/thuc-hanh-remote.git/'
+root@ubuntu:~/thuc-hanh-remote$ git diff main origin/main
+fatal: ambiguous argument 'origin/main': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+root@ubuntu:~/thuc-hanh-remote$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-remote$ git merge origin/main
+merge: origin/main - not something we can merge
+root@ubuntu:~/thuc-hanh-remote$ git pull origin main
+Username for 'https://github.com': nguyen van a 
+Password for 'https://nguyen%20van%20a%20@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/thuc-hanh-remote.git/'
+root@ubuntu:~/thuc-hanh-remote$ git pull --rebase origin main
+Username for 'https://github.com': nguyen van a
+Password for 'https://nguyen%20van%20a@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/thuc-hanh-remote.git/'
+root@ubuntu:~/thuc-hanh-remote$ git config --global pull.rebase true
+root@ubuntu:~/thuc-hanh-remote$ git fetch origin
+Username for 'https://github.com': git log HEAD..origin/main --oneline
+Password for 'https://git%20log%20HEAD..origin%2Fmain%20--oneline@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/tai-khoan-cua-ban/thuc-hanh-remote.git/'
+root@ubuntu:~/thuc-hanh-remote$ git merge origin/main
+merge: origin/main - not something we can merge
+root@ubuntu:~/thuc-hanh-remote$ git remote add upstream https://github.com/octocat/Spoon-Knife.git
+root@ubuntu:~/thuc-hanh-remote$ git remote -v
+origin  https://github.com/tai-khoan-cua-ban/thuc-hanh-remote.git (fetch)
+origin  https://github.com/tai-khoan-cua-ban/thuc-hanh-remote.git (push)
+upstream        https://github.com/octocat/Spoon-Knife.git (fetch)
+upstream        https://github.com/octocat/Spoon-Knife.git (push)
+root@ubuntu:~/thuc-hanh-remote$ git remote remove upstream
+root@ubuntu:~/thuc-hanh-remote$ git remote -v
+origin  https://github.com/tai-khoan-cua-ban/thuc-hanh-remote.git (fetch)
+origin  https://github.com/tai-khoan-cua-ban/thuc-hanh-remote.git (push)
+root@ubuntu:~/thuc-hanh-remote$ 
