@@ -1,0 +1,192 @@
+root@ubuntu:~$ ^C
+root@ubuntu:~$ git config --global user.name "Lead Architect"
+root@ubuntu:~$ git config --global user.email "architect@enterprise.org"
+root@ubuntu:~$ git config --global init.defaultBranch main
+root@ubuntu:~$ mkdir case-study-branching-remotes
+root@ubuntu:~$ cd case-study-branching-remotes
+root@ubuntu:~/case-study-branching-remotes$ git init --bare server-repo.git
+Initialized empty Git repository in /root/case-study-branching-remotes/server-repo.git/
+root@ubuntu:~/case-study-branching-remotes$ git clone server-repo.git dev1-workspace
+Cloning into 'dev1-workspace'...
+warning: You appear to have cloned an empty repository.
+done.
+root@ubuntu:~/case-study-branching-remotes$ cd dev1-workspace
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git branch -M main
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ cat << 'EOF' > payment_config.json
+> {
+>   "gateway": "stripe",
+> "timeout_seconds": 30,
+> "currency": "USD"
+> }
+> EOF
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git add payment_config.json
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git commit -m "chore: Khoi tao cau hinh thanh toan payment-service"
+[main (root-commit) 0ae99af] chore: Khoi tao cau hinh thanh toan payment-service
+ 1 file changed, 5 insertions(+)
+ create mode 100644 payment_config.json
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git push -u origin main
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 317 bytes | 317.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To /root/case-study-branching-remotes/server-repo.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git checkout -b feature/e-wallet
+Switched to a new branch 'feature/e-wallet'
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ cat << 'EOF' > payment_config.json
+> {
+> "gateway": "stripe",
+> "timeout_seconds": 30,
+> "currency": "USD",
+> "wallet_providers": ["apple_pay", "google_pay"]
+> }
+> EOF
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ "wallet_providers": ["apple_pay", "google_pay"]
+wallet_providers:: command not found
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git checkout main
+M       payment_config.json
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git checkout -b hotfix/stripe-timeout
+Switched to a new branch 'hotfix/stripe-timeout'
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ cat << 'EOF' > payment_config.json
+> {
+> "gateway": "stripe",
+> "timeout_seconds": 60,
+> "currency": "USD"
+> }
+> EOF
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git commit -am "fix: Tang stripe timeout_seconds tu 30 len 60 giay phong nghen mang"
+[hotfix/stripe-timeout 496da68] fix: Tang stripe timeout_seconds tu 30 len 60 giay phong nghen mang
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git commit -am "fix: Tang stripe timeout_seconds tu 30 len 60 giay phong nghen mang"
+On branch hotfix/stripe-timeout
+nothing to commit, working tree clean
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git merge hotfix/stripe-timeout
+Already up to date.
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git push origin main
+Everything up-to-date
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git branch -d hotfix/stripe-timeout
+error: cannot delete branch 'hotfix/stripe-timeout' used by worktree at '/root/case-study-branching-remotes/dev1-workspace'
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git checkout feature/e-wallet
+Switched to branch 'feature/e-wallet'
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git merge main
+Already up to date.
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ cat << 'EOF' > payment_config.json
+> {
+> "gateway": "stripe",
+> "timeout_seconds": 60,
+> "currency": "USD",
+> "wallet_providers": ["apple_pay", "google_pay"]
+> }
+> EOF
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git add payment_config.json
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git commit -m "merge: Ket hop ban va timeout 60 giay tu main vao feature/e-wallet"
+[feature/e-wallet 5eada7d] merge: Ket hop ban va timeout 60 giay tu main vao feature/e-wallet
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git push -u origin feature/e-wallet
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 395 bytes | 395.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To /root/case-study-branching-remotes/server-repo.git
+ * [new branch]      feature/e-wallet -> feature/e-wallet
+branch 'feature/e-wallet' set up to track 'origin/feature/e-wallet'.
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ cd ..
+root@ubuntu:~/case-study-branching-remotes$ git clone server-repo.git dev2-workspace
+Cloning into 'dev2-workspace'...
+done.
+root@ubuntu:~/case-study-branching-remotes$ cd dev2-workspace
+root@ubuntu:~/case-study-branching-remotes/dev2-workspace$ git checkout feature/e-wallet
+branch 'feature/e-wallet' set up to track 'origin/feature/e-wallet'.
+Switched to a new branch 'feature/e-wallet'
+root@ubuntu:~/case-study-branching-remotes/dev2-workspace$ echo "// Ghi chu bo sung ve Apple Pay" >> notes.txt
+root@ubuntu:~/case-study-branching-remotes/dev2-workspace$ git add notes.txt
+root@ubuntu:~/case-study-branching-remotes/dev2-workspace$ git commit -m "docs: Bo sung huong dan xac thuc Apple Pay"
+[feature/e-wallet fd958ae] docs: Bo sung huong dan xac thuc Apple Pay
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+root@ubuntu:~/case-study-branching-remotes/dev2-workspace$ git push origin feature/e-wallet
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 346 bytes | 346.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To /root/case-study-branching-remotes/server-repo.git
+   5eada7d..fd958ae  feature/e-wallet -> feature/e-wallet
+root@ubuntu:~/case-study-branching-remotes/dev2-workspace$ cd ../dev1-workspace
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git checkout feature/e-wallet     
+Already on 'feature/e-wallet'
+Your branch is up to date with 'origin/feature/e-wallet'.
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ echo "// Ghi chu bo sung ve Google Pay" >> dev1_notes.txt
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git add dev1_notes.txt
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git commit -m "docs: Bo sung huong dan cau hinh Google Pay"
+[feature/e-wallet 4d39912] docs: Bo sung huong dan cau hinh Google Pay
+ 1 file changed, 1 insertion(+)
+ create mode 100644 dev1_notes.txt
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git pull --rebase origin feature/e-wallet
+remote: Enumerating objects: 4, done.
+remote: Counting objects: 100% (4/4), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (3/3), 326 bytes | 326.00 KiB/s, done.
+From /root/case-study-branching-remotes/server-repo
+ * branch            feature/e-wallet -> FETCH_HEAD
+   5eada7d..fd958ae  feature/e-wallet -> origin/feature/e-wallet
+Successfully rebased and updated refs/heads/feature/e-wallet.
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git log --oneline -5
+3e643df (HEAD -> feature/e-wallet) docs: Bo sung huong dan cau hinh Google Pay
+fd958ae (origin/feature/e-wallet) docs: Bo sung huong dan xac thuc Apple Pay
+5eada7d merge: Ket hop ban va timeout 60 giay tu main vao feature/e-wallet
+0ae99af (origin/main, main) chore: Khoi tao cau hinh thanh toan payment-service
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git push origin feature/e-wallet
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 387 bytes | 387.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To /root/case-study-branching-remotes/server-repo.git
+   fd958ae..3e643df  feature/e-wallet -> feature/e-wallet
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git remote -v
+origin  /root/case-study-branching-remotes/server-repo.git (fetch)
+origin  /root/case-study-branching-remotes/server-repo.git (push)
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git remote show origin
+* remote origin
+  Fetch URL: /root/case-study-branching-remotes/server-repo.git
+  Push  URL: /root/case-study-branching-remotes/server-repo.git
+  HEAD branch: main
+  Remote branches:
+    feature/e-wallet tracked
+    main             tracked
+  Local branches configured for 'git pull':
+    feature/e-wallet merges with remote feature/e-wallet
+    main             merges with remote main
+  Local refs configured for 'git push':
+    feature/e-wallet pushes to feature/e-wallet (up to date)
+    main             pushes to main             (up to date)
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ cd ../dev2-workspace
+root@ubuntu:~/case-study-branching-remotes/dev2-workspace$ git push origin --delete feature/e-wallet
+To /root/case-study-branching-remotes/server-repo.git
+ - [deleted]         feature/e-wallet
+root@ubuntu:~/case-study-branching-remotes/dev2-workspace$ cd ../dev1-workspace
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git branch -r
+  origin/feature/e-wallet
+  origin/main
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git fetch --prune origin
+From /root/case-study-branching-remotes/server-repo
+ - [deleted]         (none)     -> origin/feature/e-wallet
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git branch -r
+  origin/main
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git rebase
+fatal: invalid upstream 'refs/remotes/origin/feature/e-wallet'
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ git log --graph --oneline --all
+* 3e643df (HEAD -> feature/e-wallet) docs: Bo sung huong dan cau hinh Google Pay
+* fd958ae docs: Bo sung huong dan xac thuc Apple Pay
+* 5eada7d merge: Ket hop ban va timeout 60 giay tu main vao feature/e-wallet
+| * 496da68 (hotfix/stripe-timeout) fix: Tang stripe timeout_seconds tu 30 len 60 giay phong nghen mang
+|/  
+* 0ae99af (origin/main, main) chore: Khoi tao cau hinh thanh toan payment-service
+root@ubuntu:~/case-study-branching-remotes/dev1-workspace$ 
