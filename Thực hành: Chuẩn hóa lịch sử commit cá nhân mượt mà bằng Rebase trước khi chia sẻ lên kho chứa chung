@@ -1,0 +1,153 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defaultBranch main
+root@ubuntu:~$ git config --global core.editor "nano"
+root@ubuntu:~$ mkdir thuc-hanh-clean-history
+root@ubuntu:~$ cd thuc-hanh-clean-history
+root@ubuntu:~/thuc-hanh-clean-history$ git init
+Initialized empty Git repository in /root/thuc-hanh-clean-history/.git/
+root@ubuntu:~/thuc-hanh-clean-history$ echo "# He thong quan ly san pham" > README.md
+root@ubuntu:~/thuc-hanh-clean-history$ git add README.md\
+> ^C
+root@ubuntu:~/thuc-hanh-clean-history$ git add README.md
+root@ubuntu:~/thuc-hanh-clean-history$ git commit -m "Khoi tao du an voi README.md"
+[main (root-commit) fa38fe5] Khoi tao du an voi README.md
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+root@ubuntu:~/thuc-hanh-clean-history$ git checkout -b feature-product
+Switched to a new branch 'feature-product'
+root@ubuntu:~/thuc-hanh-clean-history$ echo "class ProductService {}" > product.js
+root@ubuntu:~/thuc-hanh-clean-history$ git add product.js
+root@ubuntu:~/thuc-hanh-clean-history$ git commit -m "wip: khoi tao product service"
+[feature-product c2afc04] wip: khoi tao product service
+ 1 file changed, 1 insertion(+)
+ create mode 100644 product.js
+root@ubuntu:~/thuc-hanh-clean-history$ echo "console.log('DEBUG: test product');" >> product.js
+root@ubuntu:~/thuc-hanh-clean-history$ git commit -am "test log debug"
+[feature-product 4d43122] test log debug
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-clean-history$ echo "ProductService.prototype.getAll = function() { return []; };" >> product.js
+root@ubuntu:~/thuc-hanh-clean-history$ git commit -am "feat: get all products"
+[feature-product 178d6bf] feat: get all products
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-clean-history$ echo "// sua loi cu phap tra ve" >> product.js
+root@ubuntu:~/thuc-hanh-clean-history$ git commit -am "fix typo"
+[feature-product d5f50ad] fix typo
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-clean-history$ echo "Huong dan su dung ProductService" > guide.md
+root@ubuntu:~/thuc-hanh-clean-history$ git add guide.md
+root@ubuntu:~/thuc-hanh-clean-history$ git commit -m "doc"
+[feature-product 650edcf] doc
+ 1 file changed, 1 insertion(+)
+ create mode 100644 guide.md
+root@ubuntu:~/thuc-hanh-clean-history$ git log --oneline
+650edcf (HEAD -> feature-product) doc
+d5f50ad fix typo
+178d6bf feat: get all products
+4d43122 test log debug
+c2afc04 wip: khoi tao product service
+fa38fe5 (main) Khoi tao du an voi README.md
+root@ubuntu:~/thuc-hanh-clean-history$ git rebase -i HEAD~5
+Successfully rebased and updated refs/heads/feature-product.
+root@ubuntu:~/thuc-hanh-clean-history$ reword <hash_1> wip: khoi tao product service
+bash: hash_1: No such file or directory
+root@ubuntu:~/thuc-hanh-clean-history$ drop <hash_2> test log debug
+bash: hash_2: No such file or directory
+root@ubuntu:~/thuc-hanh-clean-history$ pick <hash_3> feat: get all products
+bash: hash_3: No such file or directory
+root@ubuntu:~/thuc-hanh-clean-history$ fixup <hash_4> fix typo
+bash: hash_4: No such file or directory
+root@ubuntu:~/thuc-hanh-clean-history$ reword <hash_5> doc
+bash: hash_5: No such file or directory
+root@ubuntu:~/thuc-hanh-clean-history$ 
+root@ubuntu:~/thuc-hanh-clean-history$ git log --oneline
+650edcf (HEAD -> feature-product) doc
+d5f50ad fix typo
+178d6bf feat: get all products
+4d43122 test log debug
+c2afc04 wip: khoi tao product service
+fa38fe5 (main) Khoi tao du an voi README.md
+root@ubuntu:~/thuc-hanh-clean-history$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-clean-history$ echo "# Huong dan dong gop ma nguon" >> README.md
+root@ubuntu:~/thuc-hanh-clean-history$ git commit -am "docs: cap nhat quy dinh dong gop ma nguon"
+[main 0716e80] docs: cap nhat quy dinh dong gop ma nguon
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-clean-history$ git checkout feature-product
+Switched to branch 'feature-product'
+root@ubuntu:~/thuc-hanh-clean-history$ git rebase main
+Successfully rebased and updated refs/heads/feature-product.
+root@ubuntu:~/thuc-hanh-clean-history$ git log --oneline --graph --decorate
+* 77dc598 (HEAD -> feature-product) doc
+* 5c76171 fix typo
+* 272e1cb feat: get all products
+* a1beb14 test log debug
+* 3be0e67 wip: khoi tao product service
+* 0716e80 (main) docs: cap nhat quy dinh dong gop ma nguon
+* fa38fe5 Khoi tao du an voi README.md
+root@ubuntu:~/thuc-hanh-clean-history$ git push --force-with-lease origin feature-product
+fatal: 'origin' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+root@ubuntu:~/thuc-hanh-clean-history$ echo "step 1" >> product.js && git commit -am "step 1"
+[feature-product 57f9410] step 1
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-clean-history$ echo "step 2" >> product.js && git commit -am "step 2"
+[feature-product ca50b99] step 2
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-clean-history$ echo "step 3" >> product.js && git commit -am "step 3"
+[feature-product d17a08d] step 3
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-clean-history$ git rebase -i HEAD~3
+Successfully rebased and updated refs/heads/feature-product.
+root@ubuntu:~/thuc-hanh-clean-history$ echo "let x = 10;" >> product.js
+root@ubuntu:~/thuc-hanh-clean-history$ echo "let y = 20;" >> product.js
+root@ubuntu:~/thuc-hanh-clean-history$ git commit -am "feat: add variables x and y"
+[feature-product c24d156] feat: add variables x and y
+ 1 file changed, 2 insertions(+)
+root@ubuntu:~/thuc-hanh-clean-history$ git rebase -i HEAD~1
+Successfully rebased and updated refs/heads/feature-product.
+root@ubuntu:~/thuc-hanh-clean-history$ git reset HEAD~1
+Unstaged changes after reset:
+M       product.js
+root@ubuntu:~/thuc-hanh-clean-history$ git status
+On branch feature-product
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   product.js
+
+no changes added to commit (use "git add" and/or "git commit -a")
+root@ubuntu:~/thuc-hanh-clean-history$ git add product.js -p 
+diff --git a/product.js b/product.js
+index 998dd8c..4bc93ab 100644
+--- a/product.js
++++ b/product.js
+@@ -5,3 +5,5 @@ ProductService.prototype.getAll = function() { return []; };
+ step 1
+ step 2
+ step 3
++let x = 10;
++let y = 20;
+(1/1) Stage this hunk [y,n,q,a,d,e,?]? git checkout product.js
+No other hunks to goto
+@@ -5,3 +5,5 @@ ProductService.prototype.getAll = function() { return []; };
+ step 1
+ step 2
+ step 3
++let x = 10;
++let y = 20;
+(1/1) Stage this hunk [y,n,q,a,d,e,?]? echo "let x = 10;" >> product.js
+
+root@ubuntu:~/thuc-hanh-clean-history$ git commit -am "feat: add variable x"
+[feature-product d6fb828] feat: add variable x
+ 1 file changed, 2 insertions(+)
+root@ubuntu:~/thuc-hanh-clean-history$ echo "let y = 20;" >> product.js
+root@ubuntu:~/thuc-hanh-clean-history$ git commit -am "feat: add variable y"
+[feature-product 4e3858b] feat: add variable y
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-clean-history$ git rebase --continue
+fatal: No rebase in progress?
+root@ubuntu:~/thuc-hanh-clean-history$ 
