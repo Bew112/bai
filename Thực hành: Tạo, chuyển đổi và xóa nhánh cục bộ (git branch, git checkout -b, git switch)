@@ -1,0 +1,114 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defaultBranch main
+root@ubuntu:~$ mkdir thuc-hanh-branch
+root@ubuntu:~$ cd thuc-hanh-branch
+root@ubuntu:~/thuc-hanh-branch$ git init
+Initialized empty Git repository in /root/thuc-hanh-branch/.git/
+root@ubuntu:~/thuc-hanh-branch$ echo "# Du an phan nhan Git" > README.md
+root@ubuntu:~/thuc-hanh-branch$ git add README.md
+root@ubuntu:~/thuc-hanh-branch$ git commit -m "Khoi tao du an voi README.md"
+[main (root-commit) f0e8e39] Khoi tao du an voi README.md
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+root@ubuntu:~/thuc-hanh-branch$ git branch
+* main
+root@ubuntu:~/thuc-hanh-branch$ git branch feature-login
+root@ubuntu:~/thuc-hanh-branch$ git branch
+  feature-login
+* main
+root@ubuntu:~/thuc-hanh-branch$ git checkout feature-login
+Switched to branch 'feature-login'
+root@ubuntu:~/thuc-hanh-branch$ git switch main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-branch$ git switch feature-login
+Switched to branch 'feature-login'
+root@ubuntu:~/thuc-hanh-branch$ echo "function login() { return true; }"  > login.js
+root@ubuntu:~/thuc-hanh-branch$ git add login.js
+root@ubuntu:~/thuc-hanh-branch$ git commit -m "Phat trien chuc nang login" 
+[feature-login 29ecef4] Phat trien chuc nang login
+ 1 file changed, 1 insertion(+)
+ create mode 100644 login.js
+root@ubuntu:~/thuc-hanh-branch$ ls -la 
+total 20
+drwx------ 3 root root 4096 Dec 18 03:09 .
+drwx------ 5 root root 4096 Dec 18 03:07 ..
+drwx------ 8 root root 4096 Dec 18 03:10 .git
+-rw------- 1 root root   22 Dec 18 03:06 README.md
+-rw------- 1 root root   34 Dec 18 03:09 login.js
+root@ubuntu:~/thuc-hanh-branch$ git switch main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-branch$ ls -ls
+total 4
+4 -rw------- 1 root root 22 Dec 18 03:06 README.md
+root@ubuntu:~/thuc-hanh-branch$ ls -la
+total 16
+drwx------ 3 root root 4096 Dec 18 03:10 .
+drwx------ 5 root root 4096 Dec 18 03:07 ..
+drwx------ 8 root root 4096 Dec 18 03:10 .git
+-rw------- 1 root root   22 Dec 18 03:06 README.md
+root@ubuntu:~/thuc-hanh-branch$ git checkout -b feature-payment
+Switched to a new branch 'feature-payment'
+root@ubuntu:~/thuc-hanh-branch$ git switch main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-branch$ git switch -c feature-dashboard
+Switched to a new branch 'feature-dashboard'
+root@ubuntu:~/thuc-hanh-branch$ git branch -v
+* feature-dashboard f0e8e39 Khoi tao du an voi README.md
+  feature-login     29ecef4 Phat trien chuc nang login
+  feature-payment   f0e8e39 Khoi tao du an voi README.md
+  main              f0e8e39 Khoi tao du an voi README.md
+root@ubuntu:~/thuc-hanh-branch$ git log --oneline --decorate 
+f0e8e39 (HEAD -> feature-dashboard, main, feature-payment) Khoi tao du an voi README.md
+root@ubuntu:~/thuc-hanh-branch$ git branch --merged
+* feature-dashboard
+  feature-payment
+  main
+root@ubuntu:~/thuc-hanh-branch$ git branch --no-merged
+  feature-login
+root@ubuntu:~/thuc-hanh-branch$ git switch main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-branch$ git merge feature-login
+Updating f0e8e39..29ecef4
+Fast-forward
+ login.js | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 login.js
+root@ubuntu:~/thuc-hanh-branch$ git branch -d feature-login
+Deleted branch feature-login (was 29ecef4).
+root@ubuntu:~/thuc-hanh-branch$ git switch feature-payment
+Switched to branch 'feature-payment'
+root@ubuntu:~/thuc-hanh-branch$ echo "Xu ly thanh toan" > payment.js
+root@ubuntu:~/thuc-hanh-branch$ git add payment.js
+root@ubuntu:~/thuc-hanh-branch$ git commit -m "Phat trien payment dang do"
+[feature-payment df06f09] Phat trien payment dang do
+ 1 file changed, 1 insertion(+)
+ create mode 100644 payment.js
+root@ubuntu:~/thuc-hanh-branch$ git switch main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-branch$ git branch -d feature-payment
+error: the branch 'feature-payment' is not fully merged.
+If you are sure you want to delete it, run 'git branch -D feature-payment'
+root@ubuntu:~/thuc-hanh-branch$ git branch -D feature-payment
+Deleted branch feature-payment (was df06f09).
+root@ubuntu:~/thuc-hanh-branch$ git branch -d feature-dashboard
+Deleted branch feature-dashboard (was f0e8e39).
+root@ubuntu:~/thuc-hanh-branch$ git switch main
+Already on 'main'
+root@ubuntu:~/thuc-hanh-branch$ git switch -c hotfix-bug-1
+Switched to a new branch 'hotfix-bug-1'
+root@ubuntu:~/thuc-hanh-branch$ echo "Da sua loi 1" > bugfix.txt
+root@ubuntu:~/thuc-hanh-branch$ git add bugfix.txt
+root@ubuntu:~/thuc-hanh-branch$ git commit -m "Fix bug 1"
+[hotfix-bug-1 f780838] Fix bug 1
+ 1 file changed, 1 insertion(+)
+ create mode 100644 bugfix.txt
+root@ubuntu:~/thuc-hanh-branch$ git switch main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-branch$ git branch --no-merged
+  hotfix-bug-1
+root@ubuntu:~/thuc-hanh-branch$ git branch -m hotfix-bug-1 hotfix-critical-1
+root@ubuntu:~/thuc-hanh-branch$ git branch
+  hotfix-critical-1
+* main
+root@ubuntu:~/thuc-hanh-branch$ 
