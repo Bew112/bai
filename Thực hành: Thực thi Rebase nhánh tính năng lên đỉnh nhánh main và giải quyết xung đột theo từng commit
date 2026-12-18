@@ -1,0 +1,234 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defaultBranch main
+root@ubuntu:~$ mkdir thuc-hanh-rebase
+root@ubuntu:~$ cd thuc-hanh-rebase
+root@ubuntu:~/thuc-hanh-rebase$ git init
+Initialized empty Git repository in /root/thuc-hanh-rebase/.git/
+root@ubuntu:~/thuc-hanh-rebase$ cat << 'EOF' > math.js
+> function cong(a, b) {
+>   return a + b;
+> }
+> function tru(a, b) {
+>   return a - b;
+> }
+> EOF 
+root@ubuntu:~/thuc-hanh-rebase$ git add math.js
+root@ubuntu:~/thuc-hanh-rebase$ git commit -m "Khoi tao thu vien math.js voi ham cong va tru"
+[main (root-commit) 3f13f99] Khoi tao thu vien math.js voi ham cong va tru
+ 1 file changed, 6 insertions(+)
+ create mode 100644 math.js
+root@ubuntu:~/thuc-hanh-rebase$ git checkout -b feature-calc
+Switched to a new branch 'feature-calc'
+root@ubuntu:~/thuc-hanh-rebase$ cat << 'EOF' > math.js
+> function cong(a, b) {
+> if (typeof a !== 'number' || typeof b !== 'number') return 0;
+>   return a + b;
+> }
+> function tru(a, b) {
+>  return a - b;
+> }
+> EOF
+root@ubuntu:~/thuc-hanh-rebase$ git commit -am "feat: Bo sung kiem tra kieu du lieu cho ham cong"
+[feature-calc 389f7a8] feat: Bo sung kiem tra kieu du lieu cho ham cong
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+root@ubuntu:~/thuc-hanh-rebase$ cat << 'EOF' > math.js
+> function cong(a, b) {
+>  if (typeof a !== 'number' || typeof b !== 'number') return 0;
+>   return a + b;
+> }
+> function tru(a, b) {
+>  console.log("Thuc hien phep tru");
+> return a - b;
+> }
+> EOF
+root@ubuntu:~/thuc-hanh-rebase$ git commit -am "feat: Ghi log khi goi ham tru"
+[feature-calc f695462] feat: Ghi log khi goi ham tru
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+root@ubuntu:~/thuc-hanh-rebase$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-rebase$ cat << 'EOF' > math.js
+> function cong(a, b) {
+>   return parseInt(a) + parseInt(b);
+> }
+> function tru(a, b) {
+>  return Math.abs(a - b);
+> }
+> EOF
+root@ubuntu:~/thuc-hanh-rebase$ git commit -am "update: Cap nhat logic ham cong va tru tren main"
+[main 5ee5103] update: Cap nhat logic ham cong va tru tren main
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+root@ubuntu:~/thuc-hanh-rebase$ git log --oneline --graph --decorate --all
+* 5ee5103 (HEAD -> main) update: Cap nhat logic ham cong va tru tren main
+| * f695462 (feature-calc) feat: Ghi log khi goi ham tru
+| * 389f7a8 feat: Bo sung kiem tra kieu du lieu cho ham cong
+|/  
+* 3f13f99 Khoi tao thu vien math.js voi ham cong va tru
+root@ubuntu:~/thuc-hanh-rebase$ git checkout feature-calc
+Switched to branch 'feature-calc'
+root@ubuntu:~/thuc-hanh-rebase$ git rebase main
+Auto-merging math.js
+CONFLICT (content): Merge conflict in math.js
+error: could not apply 389f7a8... feat: Bo sung kiem tra kieu du lieu cho ham cong
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+Could not apply 389f7a8... feat: Bo sung kiem tra kieu du lieu cho ham cong
+root@ubuntu:~/thuc-hanh-rebase$ git status
+interactive rebase in progress; onto 5ee5103
+Last command done (1 command done):
+   pick 389f7a8 feat: Bo sung kiem tra kieu du lieu cho ham cong
+Next command to do (1 remaining command):
+   pick f695462 feat: Ghi log khi goi ham tru
+  (use "git rebase --edit-todo" to view and edit)
+You are currently rebasing branch 'feature-calc' on '5ee5103'.
+  (fix conflicts and then run "git rebase --continue")
+  (use "git rebase --skip" to skip this patch)
+  (use "git rebase --abort" to check out the original branch)
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+        both modified:   math.js
+
+no changes added to commit (use "git add" and/or "git commit -a")
+root@ubuntu:~/thuc-hanh-rebase$ cat math.js
+function cong(a, b) {
+<<<<<<< HEAD
+  return parseInt(a) + parseInt(b);
+}
+function tru(a, b) {
+ return Math.abs(a - b);
+=======
+if (typeof a !== 'number' || typeof b !== 'number') return 0;
+  return a + b;
+}
+function tru(a, b) {
+ return a - b;
+>>>>>>> 389f7a8 (feat: Bo sung kiem tra kieu du lieu cho ham cong)
+}
+root@ubuntu:~/thuc-hanh-rebase$ cat << 'EOF' > math.js
+> function cong(a, b) {
+> if (typeof a !== 'number' || typeof b !== 'number') return 0;
+> return parseInt(a) + parseInt(b);
+> }
+> function tru(a, b) {
+>  return Math.abs(a - b);
+> }
+> EOF
+root@ubuntu:~/thuc-hanh-rebase$ git add math.js
+root@ubuntu:~/thuc-hanh-rebase$ git rebase --continue
+[detached HEAD c6fdd99] feat: Bo sung kiem tra kieu du lieu cho ham cong
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+Auto-merging math.js
+CONFLICT (content): Merge conflict in math.js
+error: could not apply f695462... feat: Ghi log khi goi ham tru
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+Could not apply f695462... feat: Ghi log khi goi ham tru
+root@ubuntu:~/thuc-hanh-rebase$ cat math.js
+function cong(a, b) {
+<<<<<<< HEAD
+if (typeof a !== 'number' || typeof b !== 'number') return 0;
+return parseInt(a) + parseInt(b);
+}
+function tru(a, b) {
+ return Math.abs(a - b);
+=======
+ if (typeof a !== 'number' || typeof b !== 'number') return 0;
+  return a + b;
+}
+function tru(a, b) {
+ console.log("Thuc hien phep tru");
+return a - b;
+>>>>>>> f695462 (feat: Ghi log khi goi ham tru)
+}
+root@ubuntu:~/thuc-hanh-rebase$ cat << 'EOF' > math.js
+> function cong(a, b) {
+>  if (typeof a !== 'number' || typeof b !== 'number') return 0;
+> return parseInt(a) + parseInt(b);
+> }
+> function tru(a, b) {
+> console.log("Thuc hien phep tru");
+>  return Math.abs(a - b);
+> }
+> EOF
+root@ubuntu:~/thuc-hanh-rebase$ git add math.js
+root@ubuntu:~/thuc-hanh-rebase$ git rebase --continue
+[detached HEAD 35c3f6b] feat: Ghi log khi goi ham tru
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+Successfully rebased and updated refs/heads/feature-calc.
+root@ubuntu:~/thuc-hanh-rebase$ git log --oneline --graph --decorate
+* 35c3f6b (HEAD -> feature-calc) feat: Ghi log khi goi ham tru
+* c6fdd99 feat: Bo sung kiem tra kieu du lieu cho ham cong
+* 5ee5103 (main) update: Cap nhat logic ham cong va tru tren main
+* 3f13f99 Khoi tao thu vien math.js voi ham cong va tru
+root@ubuntu:~/thuc-hanh-rebase$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-rebase$ git merge feature-calc
+Updating 5ee5103..35c3f6b
+Fast-forward
+ math.js | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+root@ubuntu:~/thuc-hanh-rebase$ git branch -d feature-calc
+Deleted branch feature-calc (was 35c3f6b).
+root@ubuntu:~/thuc-hanh-rebase$ git rebase --abort
+fatal: No rebase in progress?
+root@ubuntu:~/thuc-hanh-rebase$ git rebase --skip
+fatal: No rebase in progress?
+root@ubuntu:~/thuc-hanh-rebase$ git checkout -b feature-divide
+Switched to a new branch 'feature-divide'
+root@ubuntu:~/thuc-hanh-rebase$ cat << 'EOF' >> math.js
+> function chia(a, b) {
+> return a / b;
+> }
+> EOF
+root@ubuntu:~/thuc-hanh-rebase$ git commit -am "feat: Add divide function"
+[feature-divide 9741319] feat: Add divide function
+ 1 file changed, 3 insertions(+)
+root@ubuntu:~/thuc-hanh-rebase$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-rebase$ sed -i '1s/.*/\/\/ Thu vien tinh toan nang cao v2/' math.js
+root@ubuntu:~/thuc-hanh-rebase$ git commit -am "docs: Update header comment in math.js"
+[main cf54a58] docs: Update header comment in math.js
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+root@ubuntu:~/thuc-hanh-rebase$ git checkout feature-divide
+Switched to branch 'feature-divide'
+root@ubuntu:~/thuc-hanh-rebase$ git rebase main
+Successfully rebased and updated refs/heads/feature-divide.
+root@ubuntu:~/thuc-hanh-rebase$ git checkout -b feature-test
+Switched to a new branch 'feature-test'
+root@ubuntu:~/thuc-hanh-rebase$ echo "// Test comment" >> math.js
+root@ubuntu:~/thuc-hanh-rebase$ git commit -am "test: Add test comment"
+[feature-test 81d8b3e] test: Add test comment
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-rebase$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-rebase$ echo "// Main comment" >> math.js
+root@ubuntu:~/thuc-hanh-rebase$ git commit -am "test: Add main comment"
+[main b493bca] test: Add main comment
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-rebase$ git checkout feature-test
+Switched to branch 'feature-test'
+root@ubuntu:~/thuc-hanh-rebase$ ntu
+Command 'ntu' not found, did you mean:
+  command 'ncu' from deb nsight-compute (2022.4.1.6~12.0.1-3)
+  command 'nut' from deb nutsqlite (2.0.6-4)
+Try: apt install <deb name>
+root@ubuntu:~/thuc-hanh-rebase$ git rebase main
+Auto-merging math.js
+CONFLICT (content): Merge conflict in math.js
+error: could not apply f7ff617... feat: Add divide function
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+Could not apply f7ff617... feat: Add divide function
+root@ubuntu:~/thuc-hanh-rebase$ git rebase --abort
+root@ubuntu:~/thuc-hanh-rebase$ git status
+On branch feature-test
+nothing to commit, working tree clean
+root@ubuntu:~/thuc-hanh-rebase$ 
