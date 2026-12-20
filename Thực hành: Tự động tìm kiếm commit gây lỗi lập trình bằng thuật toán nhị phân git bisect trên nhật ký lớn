@@ -1,0 +1,149 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defaultBranch main
+root@ubuntu:~$ mkdir thuc-hanh-bisect
+root@ubuntu:~$ cd thuc-hanh-bisect
+root@ubuntu:~/thuc-hanh-bisect$ git init
+Initialized empty Git repository in /root/thuc-hanh-bisect/.git/
+root@ubuntu:~/thuc-hanh-bisect$ cat << 'EOF' > calc.sh
+> tinh_tong() {
+>   local a=$1
+>   local b=$2
+>   echo $((a + b))
+> }
+> ket_qua=$(tinh_tong 10 20)
+> echo "Ket qua: $ket_qua
+> }
+> EOF
+root@ubuntu:~/thuc-hanh-bisect$ chmod +x calc.sh
+root@ubuntu:~/thuc-hanh-bisect$ git add calc.sh
+root@ubuntu:~/thuc-hanh-bisect$ git commit -m "commit 01: Khoi tao chuong trinh on dinh"
+[main (root-commit) 1119050] commit 01: Khoi tao chuong trinh on dinh
+ 1 file changed, 8 insertions(+)
+ create mode 100755 calc.sh
+root@ubuntu:~/thuc-hanh-bisect$ for i in $(seq -w 2 16); do
+>  if [ "$i" -eq "08" ]; then
+>  sed -i 's/a + b/a - b/' calc.sh
+> echo "# Cap nhat tinh nang tai phien ban $i" >> calc.sh
+>  git commit -am "commit $i: Sua doi logic xu ly tinh toan"
+> else
+>  echo "# Ghi chu phat trien phien ban $i" >> calc.sh
+>  git commit -am "commit $i: Cap nhat he thong phien ban $i"
+> fi 
+> done
+[main 6fb47a5] commit 02: Cap nhat he thong phien ban 02
+ 1 file changed, 1 insertion(+)
+[main ecdb8a9] commit 03: Cap nhat he thong phien ban 03
+ 1 file changed, 1 insertion(+)
+[main c2cdf85] commit 04: Cap nhat he thong phien ban 04
+ 1 file changed, 1 insertion(+)
+[main 36d5157] commit 05: Cap nhat he thong phien ban 05
+ 1 file changed, 1 insertion(+)
+[main 4d1fc5b] commit 06: Cap nhat he thong phien ban 06
+ 1 file changed, 1 insertion(+)
+[main f1fdce7] commit 07: Cap nhat he thong phien ban 07
+ 1 file changed, 1 insertion(+)
+[main 83ef907] commit 08: Sua doi logic xu ly tinh toan
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+[main 241d6e6] commit 09: Cap nhat he thong phien ban 09
+ 1 file changed, 1 insertion(+)
+[main 0022b72] commit 10: Cap nhat he thong phien ban 10
+ 1 file changed, 1 insertion(+)
+[main 5b3ea05] commit 11: Cap nhat he thong phien ban 11
+ 1 file changed, 1 insertion(+)
+[main 73477a3] commit 12: Cap nhat he thong phien ban 12
+ 1 file changed, 1 insertion(+)
+[main 7a995f0] commit 13: Cap nhat he thong phien ban 13
+ 1 file changed, 1 insertion(+)
+[main e1d1be0] commit 14: Cap nhat he thong phien ban 14
+ 1 file changed, 1 insertion(+)
+[main 46b0883] commit 15: Cap nhat he thong phien ban 15
+ 1 file changed, 1 insertion(+)
+[main 738566d] commit 16: Cap nhat he thong phien ban 16
+ 1 file changed, 1 insertion(+)
+root@ubuntu:~/thuc-hanh-bisect$ ./calc.sh
+./calc.sh: line 7: unexpected EOF while looking for matching `"'
+root@ubuntu:~/thuc-hanh-bisect$ git bisect start
+status: waiting for both good and bad commits
+root@ubuntu:~/thuc-hanh-bisect$ git bisect bad
+status: waiting for good commit(s), bad commit known
+root@ubuntu:~/thuc-hanh-bisect$ git bisect good HEAD~15
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[83ef907a1d1039b1f181e58a800c6c09f181a607] commit 08: Sua doi logic xu ly tinh toan
+root@ubuntu:~/thuc-hanh-bisect$ ./calc.sh
+./calc.sh: line 7: unexpected EOF while looking for matching `"'
+root@ubuntu:~/thuc-hanh-bisect$ git bisect reset
+Previous HEAD position was 83ef907 commit 08: Sua doi logic xu ly tinh toan
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-bisect$ cat << 'EOF' > test.sh
+> output=$(./calc.sh)
+> if [[ "$output" == *"Ket qua: 30"* ]]; then
+> echo "TEST PASS: Ket qua chinh xac"
+> exit 0
+> else
+> echo "TEST FAIL: Phat hien loi logic"
+> exit 1
+> fi 
+> EOF
+root@ubuntu:~/thuc-hanh-bisect$ chmod +x test.sh
+root@ubuntu:~/thuc-hanh-bisect$ git bisect start
+status: waiting for both good and bad commits
+root@ubuntu:~/thuc-hanh-bisect$ 
+root@ubuntu:~/thuc-hanh-bisect$ git bisect bad HEAD
+status: waiting for good commit(s), bad commit known
+root@ubuntu:~/thuc-hanh-bisect$ git bisect good HEAD~15
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[83ef907a1d1039b1f181e58a800c6c09f181a607] commit 08: Sua doi logic xu ly tinh toan
+root@ubuntu:~/thuc-hanh-bisect$ git bisect run ./test.sh
+running './test.sh'
+./calc.sh: 16: Syntax error: Unterminated quoted string
+./test.sh: 2: [[: not found
+TEST FAIL: Phat hien loi logic
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[c2cdf85c16fbf1866f8effa1b63096a65dba2613] commit 04: Cap nhat he thong phien ban 04
+running './test.sh'
+./calc.sh: 12: Syntax error: Unterminated quoted string
+./test.sh: 2: [[: not found
+TEST FAIL: Phat hien loi logic
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[ecdb8a9558c942522f2643a6f9c7f171dc97445d] commit 03: Cap nhat he thong phien ban 03
+running './test.sh'
+./calc.sh: 11: Syntax error: Unterminated quoted string
+./test.sh: 2: [[: not found
+TEST FAIL: Phat hien loi logic
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[6fb47a5b4cc8edd91a794b8bda506b048c04526d] commit 02: Cap nhat he thong phien ban 02
+running './test.sh'
+./calc.sh: 10: Syntax error: Unterminated quoted string
+./test.sh: 2: [[: not found
+TEST FAIL: Phat hien loi logic
+6fb47a5b4cc8edd91a794b8bda506b048c04526d is the first bad commit
+commit 6fb47a5b4cc8edd91a794b8bda506b048c04526d
+Author: Nguyen Van A <nguyenvana@example.com>
+Date:   Sun Dec 20 09:30:33 2026 +0000
+
+    commit 02: Cap nhat he thong phien ban 02
+
+ calc.sh | 1 +
+ 1 file changed, 1 insertion(+)
+bisect found first bad commit
+root@ubuntu:~/thuc-hanh-bisect$ git show
+commit 6fb47a5b4cc8edd91a794b8bda506b048c04526d (HEAD)
+Author: Nguyen Van A <nguyenvana@example.com>
+Date:   Sun Dec 20 09:30:33 2026 +0000
+
+    commit 02: Cap nhat he thong phien ban 02
+
+diff --git a/calc.sh b/calc.sh
+index 59b3144..25b76b7 100755
+--- a/calc.sh
++++ b/calc.sh
+@@ -6,3 +6,4 @@ tinh_tong() {
+ ket_qua=$(tinh_tong 10 20)
+ echo "Ket qua: $ket_qua
+ }
++# Ghi chu phat trien phien ban 02
+root@ubuntu:~/thuc-hanh-bisect$ git bisect reset
+Previous HEAD position was 6fb47a5 commit 02: Cap nhat he thong phien ban 02
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-bisect$ 
