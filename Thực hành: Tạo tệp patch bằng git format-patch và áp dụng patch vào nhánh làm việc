@@ -1,0 +1,190 @@
+root@ubuntu:~$ git config --global user.name "Nguyen Van A"
+root@ubuntu:~$ git config --global user.email "nguyenvana@example.com"
+root@ubuntu:~$ git config --global init.defaultBranch main
+root@ubuntu:~$ mkdir thuc-hanh-patch
+root@ubuntu:~$ cd thuc-hanh-patch
+root@ubuntu:~/thuc-hanh-patch$ git init
+Initialized empty Git repository in /root/thuc-hanh-patch/.git/
+root@ubuntu:~/thuc-hanh-patch$ echo "# Thu vien tien ich" > README.md
+root@ubuntu:~/thuc-hanh-patch$ cat << 'EOF' > utils.js
+> function xinChao(ten) {
+>   return "Xin chao " + ten;
+> }
+> EOF
+root@ubuntu:~/thuc-hanh-patch$ git add .
+root@ubuntu:~/thuc-hanh-patch$ git commit -m "Khoi tao du an voi README.md va utils.js"
+[main (root-commit) d5ed5db] Khoi tao du an voi README.md va utils.js
+ 2 files changed, 4 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 utils.js
+root@ubuntu:~/thuc-hanh-patch$ git checkout -b feature-math
+Switched to a new branch 'feature-math'
+root@ubuntu:~/thuc-hanh-patch$ cat << 'EOF' >> utils.js
+> 
+function cong(a, b) {
+> return a + b;
+> } 
+> function tru(a, b) {
+> return a - b;
+> }
+> EOF
+root@ubuntu:~/thuc-hanh-patch$ git commit -am "feat: Bo sung ham cong va tru vao utils.js"
+[feature-math 37fcb0d] feat: Bo sung ham cong va tru vao utils.js
+ 1 file changed, 7 insertions(+)
+root@ubuntu:~/thuc-hanh-patch$ cat << 'EOF' >> utils.js
+> function nhan(a, b) {
+>   return a * b;
+> }
+> EOF
+root@ubuntu:~/thuc-hanh-patch$ echo "- Da bo sung cac ham toan hoc co ban" >> README.md
+root@ubuntu:~/thuc-hanh-patch$ git commit -am "feat: Bo sung ham nhan va cap nhat README.md"
+[feature-math 601516a] feat: Bo sung ham nhan va cap nhat README.md
+ 2 files changed, 4 insertions(+)
+root@ubuntu:~/thuc-hanh-patch$ git log -2 --oneline
+601516a (HEAD -> feature-math) feat: Bo sung ham nhan va cap nhat README.md
+37fcb0d feat: Bo sung ham cong va tru vao utils.js
+root@ubuntu:~/thuc-hanh-patch$ git format-patch main
+0001-feat-Bo-sung-ham-cong-va-tru-vao-utils.js.patch
+0002-feat-Bo-sung-ham-nhan-va-cap-nhat-README.md.patch
+root@ubuntu:~/thuc-hanh-patch$ cat 0001-feat-Bo-sung-ham-cong-va-tru-vao-utils.js.patch
+From 37fcb0d5bd029ee15b70511c61f34c86143be886 Mon Sep 17 00:00:00 2001
+From: Nguyen Van A <nguyenvana@example.com>
+Date: Sun, 20 Dec 2026 09:11:08 +0000
+Subject: [PATCH 1/2] feat: Bo sung ham cong va tru vao utils.js
+
+---
+ utils.js | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/utils.js b/utils.js
+index d052b6b..2751a25 100644
+--- a/utils.js
++++ b/utils.js
+@@ -1,3 +1,10 @@
+ function xinChao(ten) {
+   return "Xin chao " + ten;
+ }
++
++function cong(a, b) {
++return a + b;
++}
++function tru(a, b) {
++return a - b;
++}
+-- 
+2.43.0
+
+root@ubuntu:~/thuc-hanh-patch$ mkdir -p patches
+root@ubuntu:~/thuc-hanh-patch$ git format-patch main -o patches/
+patches/0001-feat-Bo-sung-ham-cong-va-tru-vao-utils.js.patch
+patches/0002-feat-Bo-sung-ham-nhan-va-cap-nhat-README.md.patch
+root@ubuntu:~/thuc-hanh-patch$ ls -l patches/
+total 8
+-rw------- 1 root root 540 Dec 20 09:12 0001-feat-Bo-sung-ham-cong-va-tru-vao-utils.js.patch
+-rw------- 1 root root 683 Dec 20 09:12 0002-feat-Bo-sung-ham-nhan-va-cap-nhat-README.md.patch
+root@ubuntu:~/thuc-hanh-patch$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-patch$ git checkout -b test-apply
+Switched to a new branch 'test-apply'
+root@ubuntu:~/thuc-hanh-patch$ git apply --check patches/0001-feat-Bo-sung-ham-cong-va-tru-vao-utils.js.patch
+root@ubuntu:~/thuc-hanh-patch$ git apply patches/0001-feat-Bo-sung-ham-cong-va-tru-vao-utils.js.patch
+root@ubuntu:~/thuc-hanh-patch$ git status
+On branch test-apply
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   utils.js
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        0001-feat-Bo-sung-ham-cong-va-tru-vao-utils.js.patch
+        0002-feat-Bo-sung-ham-nhan-va-cap-nhat-README.md.patch
+        patches/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+root@ubuntu:~/thuc-hanh-patch$ git restore .
+root@ubuntu:~/thuc-hanh-patch$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-patch$ git branch -D test-apply
+Deleted branch test-apply (was d5ed5db).
+root@ubuntu:~/thuc-hanh-patch$ git checkout main
+Already on 'main'
+root@ubuntu:~/thuc-hanh-patch$ git checkout -b integrate-patches
+Switched to a new branch 'integrate-patches'
+root@ubuntu:~/thuc-hanh-patch$ git am patches/0001-feat-Bo-sung-ham-cong-va-tru-vao-utils.js.patch
+Applying: feat: Bo sung ham cong va tru vao utils.js
+root@ubuntu:~/thuc-hanh-patch$ git log -1 --pretty=fuller
+commit 0f39ea3b5544bcf83a7ff7d953f98e515115dff5 (HEAD -> integrate-patches)
+Author:     Nguyen Van A <nguyenvana@example.com>
+AuthorDate: Sun Dec 20 09:11:08 2026 +0000
+Commit:     Nguyen Van A <nguyenvana@example.com>
+CommitDate: Sun Dec 20 09:13:34 2026 +0000
+
+    feat: Bo sung ham cong va tru vao utils.js
+root@ubuntu:~/thuc-hanh-patch$ git am patches/0002-feat-Bo-sung-ham-nhan-va-cap-nhat-README.md.patch
+Applying: feat: Bo sung ham nhan va cap nhat README.md
+root@ubuntu:~/thuc-hanh-patch$ git log -2 --oneline
+bdefa29 (HEAD -> integrate-patches) feat: Bo sung ham nhan va cap nhat README.md
+0f39ea3 feat: Bo sung ham cong va tru vao utils.js
+root@ubuntu:~/thuc-hanh-patch$ git checkout main
+Switched to branch 'main'
+root@ubuntu:~/thuc-hanh-patch$ cat << 'EOF' > utils.js
+> function xinChao(ten) {
+>  return "Hello " + ten;
+> }
+> function chia(a, b) {
+>   if (b === 0) return 0;
+>   return a / b;
+> }
+> EOF
+root@ubuntu:~/thuc-hanh-patch$ git commit -am "update: Cap nhat xinChao va bo sung ham chia tren main"
+[main 765bb69] update: Cap nhat xinChao va bo sung ham chia tren main
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+root@ubuntu:~/thuc-hanh-patch$ git checkout -b conflict-test
+Switched to a new branch 'conflict-test'
+root@ubuntu:~/thuc-hanh-patch$ git am -3 patches/0001-feat-Bo-sung-ham-cong-va-tru-vao-utils.js.patch
+Applying: feat: Bo sung ham cong va tru vao utils.js
+Using index info to reconstruct a base tree...
+M       utils.js
+Falling back to patching base and 3-way merge...
+Auto-merging utils.js
+root@ubuntu:~/thuc-hanh-patch$ cat << 'EOF' > utils.js
+> function xinChao(ten) {
+> return "Hello " + ten;
+> }
+> function chia(a, b) {
+>   if (b === 0) return 0;
+>   return a / b;
+> }
+> function cong(a, b) {
+>   return a + b;
+> }
+> function tru(a, b) {
+>   return a - b;
+> }
+> EOF
+root@ubuntu:~/thuc-hanh-patch$ git add utils.js
+root@ubuntu:~/thuc-hanh-patch$ git am --resolved
+fatal: Resolve operation not in progress, we are not resuming.
+root@ubuntu:~/thuc-hanh-patch$ cd ..
+root@ubuntu:~$ mkdir khac-repo
+root@ubuntu:~$ cd khac-repo
+root@ubuntu:~/khac-repo$ git init
+Initialized empty Git repository in /root/khac-repo/.git/
+root@ubuntu:~/khac-repo$ echo "# Thu vien tien ich" > README.md
+root@ubuntu:~/khac-repo$ 
+root@ubuntu:~/khac-repo$ git add README.md && git commit -m "Initial commit"
+[main (root-commit) a1bd567] Initial commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+root@ubuntu:~/khac-repo$ git am ../thuc-hanh-patch/patches/*.patch
+Applying: feat: Bo sung ham cong va tru vao utils.js
+error: utils.js: does not exist in index
+Patch failed at 0001 feat: Bo sung ham cong va tru vao utils.js
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+When you have resolved this problem, run "git am --continue".
+If you prefer to skip this patch, run "git am --skip" instead.
+To restore the original branch and stop patching, run "git am --abort".
+root@ubuntu:~/khac-repo$ git log --oneline
+a1bd567 (HEAD -> main) Initial commit
+root@ubuntu:~/khac-repo$ 
